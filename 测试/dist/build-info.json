@@ -1,0 +1,15 @@
+{
+  "name": "hidden-talent-test",
+  "version": "1.0.0",
+  "builtAt": "2026-12-02T12:48:14.240Z",
+  "source": "index.html",
+  "output": "dist/index.html",
+  "bytes": 171882,
+  "sha256": "9a612b866a9521da674668f4008a3e6f4da0137b0837c2fa3e76e2f39ec162c3",
+  "counts": {
+    "questions": 40,
+    "visualQuestions": 5,
+    "results": 14,
+    "dimensions": 6
+  }
+}

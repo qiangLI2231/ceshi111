@@ -1,0 +1,5070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e9">
+<meta name="color-scheme" content="light">
+<meta name="description" content="40 个生活小瞬间，测出你藏起来的隐藏天赋。不用懂天赋，凭第一反应就能玩。">
+<title>测一测｜你有哪些隐藏天赋</title>
+<style>
+  /* ---------- 基础 ---------- */
+  :root {
+    --paper: #f7f2e9;
+    --paper-deep: #f0e8da;
+    --card: #fffdf8;
+    --ink: #292722;
+    --ink-soft: #5f5a50;
+    --muted: #8b8376;
+    --line: rgba(41, 39, 34, .12);
+    --accent: #e7674c;
+    --accent-deep: #c44f37;
+    --sun: #f2b84b;
+    --sage: #8fa98f;
+    --blue: #8da9c4;
+    --lilac: #a79cc0;
+    --shadow: 0 24px 70px rgba(78, 60, 36, .13);
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--ink);
+    font-family: var(--sans);
+    background:
+      radial-gradient(1100px 650px at 6% -8%, #f8e1c3 0%, transparent 56%),
+      radial-gradient(900px 600px at 102% 2%, #e4efe7 0%, transparent 52%),
+      radial-gradient(800px 700px at 52% 112%, #f4ddd7 0%, transparent 56%),
+      var(--paper);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .045;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  }
+  body.is-locked { overflow: hidden; }
+  button { font: inherit; cursor: pointer; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: #f3c979; color: #2a241d; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  svg { display: block; }
+
+  .screen { display: none; min-height: 100vh; min-height: 100dvh; position: relative; z-index: 1; }
+  .screen.active { display: block; animation: screenIn .45s ease both; }
+
+  @keyframes screenIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes floatSoft {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-10px) rotate(-2.4deg); }
+  }
+  @keyframes chipFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .35; transform: scale(.85) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.08) rotate(12deg); }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 103, 76, .25); }
+    50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(231, 103, 76, 0); }
+  }
+  @keyframes segmentPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+  }
+  @keyframes cardSwap {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes gateIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes loadBar {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes cardRise {
+    from { opacity: 0; transform: translateY(16px) scale(.992); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes passcodeShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+
+  /* ---------- 登录页 ---------- */
+  .login-inner {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .login-main {
+    flex: 1;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    padding: clamp(30px, 6vw, 72px) clamp(20px, 4vw, 40px) 28px;
+    display: grid;
+    place-items: center;
+  }
+  .login-card {
+    position: relative;
+    width: min(560px, 100%);
+    overflow: hidden;
+    padding: clamp(28px, 5vw, 48px);
+    border: 1px solid rgba(41, 39, 34, .12);
+    border-radius: 32px;
+    background: rgba(255, 252, 246, .88);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    text-align: center;
+    animation: cardRise .58s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .login-card::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243, 195, 91, .22), transparent 70%);
+    pointer-events: none;
+  }
+  .login-badge {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 19px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fffaf2;
+    box-shadow: 0 10px 22px rgba(41, 39, 34, .18);
+  }
+  .login-badge svg { width: 23px; height: 23px; }
+  .login-kicker {
+    position: relative;
+    color: var(--accent-deep);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .login-title {
+    position: relative;
+    margin: 11px 0 14px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(34px, 6vw, 50px);
+    line-height: 1.1;
+    letter-spacing: -.045em;
+    font-weight: 700;
+  }
+  .login-lead {
+    position: relative;
+    margin: 0 0 22px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.5vw, 22px);
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .passcode {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 0 auto 10px;
+  }
+  .passcode-box {
+    width: clamp(26px, 8.2vw, 46px);
+    height: clamp(44px, 10.5vw, 58px);
+    padding: 0;
+    border: 1px solid rgba(41, 39, 34, .16);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .7);
+    color: var(--ink);
+    text-align: center;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: clamp(18px, 4.4vw, 23px);
+    font-weight: 700;
+    caret-color: var(--accent);
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease, transform .2s ease;
+  }
+  .passcode-box:focus {
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(231, 103, 76, .1);
+    transform: translateY(-1px);
+  }
+  .passcode-box.filled {
+    border-color: rgba(41, 39, 34, .32);
+    background: #fffdf8;
+  }
+  .passcode-box.invalid {
+    border-color: #d35c46;
+    background: #fff1ec;
+    animation: passcodeShake .35s ease;
+  }
+  .passcode.success .passcode-box {
+    border-color: #6f9a7a;
+    background: #eef7ef;
+    color: #345a3f;
+  }
+  .login-error {
+    position: relative;
+    min-height: 18px;
+    margin: 7px 0 14px;
+    color: #c44f37;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .login-btn {
+    position: relative;
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 22px;
+    padding-right: 14px;
+  }
+  .login-btn[disabled] { opacity: .6; cursor: default; transform: none; }
+  .login-note {
+    position: relative;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+  }
+  .login-card.is-success .login-badge { background: #6f9a7a; }
+  @media (min-width: 641px) {
+    .passcode { gap: 8px; }
+  }
+  @media (max-width: 640px) {
+    .login-main { padding: 24px 20px 18px; }
+    .login-card { padding: 28px 18px 24px; border-radius: 24px; }
+    .login-badge { width: 50px; height: 50px; margin-bottom: 15px; }
+    .login-badge svg { width: 20px; height: 20px; }
+    .login-title { font-size: 34px; }
+    .passcode-box { border-radius: 8px; }
+    .login-note { font-size: 9.5px; }
+  }
+
+  /* ---------- 首页 ---------- */
+  .start-inner {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .site-header {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    padding: 24px clamp(20px, 4vw, 40px) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: .09em;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: #fffaf1;
+    font-size: 11px;
+    box-shadow: 0 5px 12px rgba(41, 39, 34, .18);
+    flex: 0 0 auto;
+  }
+  .header-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+  }
+  .header-meta .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulseDot 2.8s ease-in-out infinite;
+  }
+
+  .hero {
+    flex: 1;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    padding: clamp(34px, 5.5vw, 72px) clamp(20px, 4vw, 40px) 25px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(350px, .94fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+  .hero-copy { position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    color: var(--accent-deep);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .15em;
+  }
+  .eyebrow .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulseDot 2.4s ease-in-out infinite;
+  }
+  h1 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(48px, 6.5vw, 86px);
+    line-height: 1.03;
+    letter-spacing: -.045em;
+    font-weight: 700;
+  }
+  .h1-prefix {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: clamp(13px, 1.35vw, 16px);
+    line-height: 1.4;
+    letter-spacing: .2em;
+    font-weight: 600;
+  }
+  .h1-line { display: block; }
+  .h1-last { position: relative; display: inline-block; }
+  .highlight {
+    position: relative;
+    display: inline-block;
+    z-index: 0;
+    white-space: nowrap;
+  }
+  .highlight::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -2.5%;
+    right: -2.5%;
+    bottom: .075em;
+    height: .3em;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f4cb69, #f0a75d);
+    opacity: .78;
+    transform: rotate(-1.2deg);
+  }
+  .h1-star {
+    position: absolute;
+    top: -.18em;
+    right: -1.02em;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-size: .28em;
+    line-height: 1;
+    transform: rotate(12deg);
+  }
+  .lede {
+    max-width: 545px;
+    margin: 25px 0 0;
+    color: var(--ink-soft);
+    font-size: clamp(15px, 1.55vw, 17px);
+    line-height: 1.92;
+    text-wrap: pretty;
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .cta-row {
+    margin-top: 31px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 22px;
+  }
+  .btn {
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn-primary {
+    min-height: 58px;
+    padding: 14px 15px 14px 27px;
+    background: var(--ink);
+    color: #fffaf2;
+    font-size: 15px;
+    box-shadow: 0 14px 28px rgba(41, 39, 34, .18);
+  }
+  .btn-primary:hover {
+    background: #161410;
+    transform: translateY(-2px);
+    box-shadow: 0 20px 38px rgba(41, 39, 34, .23);
+  }
+  .btn-primary .btn-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: #fff;
+    flex: 0 0 auto;
+    transition: transform .2s ease;
+  }
+  .btn-primary:hover .btn-icon { transform: translateX(2px); }
+  .btn-icon svg { width: 14px; height: 14px; }
+  .mini-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .03em;
+  }
+  .mini-facts span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .mini-facts span::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+
+  .hero-art {
+    position: relative;
+    min-height: 500px;
+    display: grid;
+    place-items: center;
+  }
+  .art-halo {
+    position: absolute;
+    width: min(470px, 94%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, rgba(255,255,255,.92), rgba(244,229,203,.35) 47%, transparent 72%);
+    filter: blur(2px);
+  }
+  .poster {
+    position: relative;
+    width: min(356px, 88%);
+    aspect-ratio: .82;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(41, 39, 34, .12);
+    border-radius: 27px;
+    background: rgba(255, 252, 246, .84);
+    box-shadow: 0 32px 75px rgba(80, 61, 36, .17), inset 0 1px 0 rgba(255, 255, 255, .92);
+    transform: rotate(-3deg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: floatSoft 7s ease-in-out infinite;
+  }
+  .poster::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px dashed rgba(41, 39, 34, .14);
+    border-radius: 19px;
+    pointer-events: none;
+  }
+  .poster-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 8.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .poster-mid {
+    flex: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 18px 0;
+  }
+  .poster-rings {
+    position: absolute;
+    width: 232px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(41, 39, 34, .12);
+    border-radius: 50%;
+  }
+  .poster-rings::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px dashed rgba(41, 39, 34, .16);
+    border-radius: 50%;
+  }
+  .poster-rings::after {
+    content: "";
+    position: absolute;
+    inset: 43px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #f8d98c, #edb159);
+    box-shadow: 0 14px 32px rgba(218, 153, 55, .26);
+  }
+  .poster-q {
+    position: relative;
+    z-index: 1;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 96px;
+    line-height: 1;
+    text-shadow: 0 3px 0 rgba(255, 255, 255, .4);
+    transform: translateY(-3px);
+  }
+  .poster-mid p {
+    position: relative;
+    z-index: 1;
+    margin: 27px 0 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.48;
+    font-weight: 600;
+  }
+  .poster-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 8.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .float-chip {
+    position: absolute;
+    z-index: 3;
+    padding: 9px 14px;
+    border: 1px solid rgba(41, 39, 34, .1);
+    border-radius: 999px;
+    background: rgba(255, 252, 246, .93);
+    box-shadow: 0 10px 24px rgba(80, 61, 36, .11);
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    white-space: nowrap;
+    animation: chipFloat 6s ease-in-out infinite;
+  }
+  .chip-a { top: 14%; left: -4%; transform: rotate(-6deg); }
+  .chip-b { top: 53%; right: -4%; transform: rotate(4deg); animation-delay: -2s; }
+  .chip-c { bottom: 16%; left: -4%; transform: rotate(3deg); animation-delay: -4s; }
+  .spark {
+    position: absolute;
+    z-index: 4;
+    color: var(--accent);
+    font-size: 22px;
+    animation: twinkle 3.4s ease-in-out infinite;
+  }
+  .s1 { top: 8%; right: 12%; }
+  .s2 { bottom: 20%; right: 11%; color: var(--sage); font-size: 14px; animation-delay: -1.5s; }
+  .s3 { top: 25%; left: 0; color: var(--sun); font-size: 12px; animation-delay: -2.3s; }
+
+  .start-footer {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px) 26px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .05em;
+  }
+  .start-footer span { display: inline-flex; align-items: center; gap: 6px; }
+  .start-footer i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--sage);
+    font-style: normal;
+  }
+
+  /* ---------- 答题页 ---------- */
+  .quiz-wrap {
+    width: min(880px, 100%);
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 18px clamp(16px, 4vw, 32px) 42px;
+    display: flex;
+    flex-direction: column;
+  }
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 2px 0 18px;
+  }
+  .quiz-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+  }
+  .quiz-brand .brand-mark { width: 24px; height: 24px; font-size: 9px; }
+  .quiz-counter {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .14em;
+    font-variant-numeric: tabular-nums;
+  }
+  .quiz-counter strong {
+    margin-right: 3px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .progress-block { margin-bottom: clamp(17px, 3vw, 28px); }
+  .progress-segments {
+    display: flex;
+    gap: 3px;
+    height: 5px;
+  }
+  .progress-seg {
+    flex: 1;
+    height: 100%;
+    border-radius: 999px;
+    background: rgba(41, 39, 34, .105);
+    transition: background .3s ease, transform .3s ease;
+  }
+  .progress-seg.filled { background: var(--ink); }
+  .progress-seg.current {
+    background: var(--accent);
+    animation: segmentPulse 1.8s ease-in-out infinite;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-meta strong { color: var(--ink-soft); font-weight: 600; }
+
+  .question-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .question-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid rgba(41, 39, 34, .12);
+    border-radius: 28px;
+    background: rgba(255, 252, 246, .84);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .question-card::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243, 195, 91, .22), transparent 70%);
+    pointer-events: none;
+  }
+  .question-card.swap-in { animation: cardSwap .38s cubic-bezier(.2, .7, .2, 1) both; }
+  .q-topline {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 19px;
+  }
+  .q-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 9.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .q-label::before {
+    content: "";
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .q-doodle { color: var(--sun); font-size: 18px; line-height: 1; }
+  .question-text {
+    position: relative;
+    max-width: 690px;
+    margin: 0 0 clamp(22px, 3.4vw, 32px);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(22px, 3.2vw, 32px);
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    outline: none;
+    text-wrap: balance;
+  }
+  .question-visual {
+    display: none;
+    margin: 0 0 20px;
+    padding: 12px;
+    border: 1px solid rgba(41, 39, 34, .1);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fbf4e8, #fffdf8);
+  }
+  .question-visual.show { display: block; animation: cardSwap .4s ease both; }
+  .question-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    border-radius: 12px;
+  }
+  .visual-caption {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 10.5px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .options {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .option {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 15px 16px;
+    border: 1px solid rgba(41, 39, 34, .12);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, .6);
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.62;
+    text-align: left;
+    transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease, color .2s ease;
+    overflow: hidden;
+  }
+  @media (hover: hover) {
+    .option:hover {
+      transform: translateY(-2px);
+      border-color: rgba(41, 39, 34, .28);
+      background: #fffdf8;
+      color: var(--ink);
+      box-shadow: 0 10px 22px rgba(80, 61, 36, .08);
+    }
+  }
+  .option:active { transform: scale(.988); }
+  .option.selected {
+    border-color: var(--accent);
+    background: #fff3e9;
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--accent) inset, 0 12px 26px rgba(198, 88, 60, .12);
+  }
+  .option-key {
+    flex: 0 0 33px;
+    width: 33px;
+    height: 33px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(41, 39, 34, .16);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .62);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .option.selected .option-key {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    transform: rotate(-4deg) scale(1.05);
+  }
+  .option-text { flex: 1; padding-top: 4px; }
+  .option-check {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    margin-top: 6px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    opacity: 0;
+    transform: scale(.55);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .option-check svg { width: 11px; height: 11px; }
+  .option.selected .option-check { opacity: 1; transform: scale(1); }
+
+  .q-status {
+    min-height: 18px;
+    margin-top: 17px;
+    color: var(--muted);
+    font-size: 11.5px;
+    letter-spacing: .02em;
+    transition: color .2s ease;
+  }
+  .q-status.recorded { color: var(--accent-deep); }
+  .q-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 32px;
+    margin-top: 7px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(41, 39, 34, .08);
+  }
+  .text-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 12.5px;
+    transition: color .2s ease, opacity .2s ease;
+  }
+  .text-btn:hover { color: var(--ink); }
+  .text-btn:disabled { opacity: .32; cursor: default; }
+  .next-btn { color: var(--ink-soft); font-weight: 600; }
+  .next-btn[hidden] { display: none; }
+  .result-gate {
+    display: none;
+    margin-top: 20px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .result-gate.show { display: block; animation: gateIn .4s ease both; }
+  .result-gate p {
+    margin: 0 0 13px;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .result-gate .btn { width: 100%; }
+  .key-hint {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 10.5px;
+    text-align: center;
+    letter-spacing: .04em;
+  }
+
+  /* ---------- 加载过渡 ---------- */
+  .loading {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: none;
+    place-items: center;
+    padding: 24px;
+    background:
+      radial-gradient(700px 500px at 50% 42%, rgba(244, 224, 192, .7), transparent 70%),
+      var(--paper);
+    text-align: center;
+  }
+  .loading.show { display: grid; animation: screenIn .25s ease both; }
+  .loading-inner { display: grid; place-items: center; }
+  .loader-orbit {
+    position: relative;
+    width: 166px;
+    height: 166px;
+    margin-bottom: 30px;
+    border: 1px dashed rgba(41, 39, 34, .18);
+    border-radius: 50%;
+    animation: spin 9s linear infinite;
+  }
+  .loader-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(41, 39, 34, .12);
+    border-radius: 50%;
+  }
+  .loader-core {
+    position: absolute;
+    inset: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fffaf2;
+    font-family: var(--serif);
+    font-size: 37px;
+    box-shadow: 0 12px 28px rgba(41, 39, 34, .2);
+  }
+  .loader-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px;
+    border-radius: 50%;
+    background: var(--dot, var(--accent));
+    transform: rotate(var(--a)) translateX(79px);
+  }
+  .loading h2 {
+    margin: 0 0 9px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(23px, 3.6vw, 29px);
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .loading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    letter-spacing: .03em;
+  }
+  .loading-bar {
+    width: 176px;
+    height: 3px;
+    margin: 25px auto 0;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(41, 39, 34, .1);
+  }
+  .loading-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    animation: loadBar 1.05s cubic-bezier(.3, .7, .3, 1) forwards;
+  }
+
+  /* ---------- 结果页 ---------- */
+  .result-screen {
+    --res-bg: #eef4ef;
+    --res-soft: #dcebe2;
+    --res-ink: #24362f;
+    --res-accent: #5f8777;
+    --res-glow: #b9d6c7;
+    background:
+      radial-gradient(800px 500px at 50% -5%, var(--res-soft) 0%, transparent 65%),
+      radial-gradient(700px 500px at 100% 55%, rgba(255, 255, 255, .55), transparent 65%),
+      var(--paper);
+    transition: background .5s ease;
+  }
+  .result-wrap {
+    width: min(820px, 100%);
+    margin: 0 auto;
+    padding: 18px clamp(16px, 4vw, 32px) 52px;
+  }
+  .result-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 2px 0 18px;
+  }
+  .result-nav .brand { color: var(--res-ink); }
+  .result-nav .brand-mark { background: var(--res-accent); }
+  .retry-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 11.5px;
+    transition: color .2s ease;
+  }
+  .retry-top:hover { color: var(--res-ink); }
+  .talent-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(41, 39, 34, .12);
+    border-radius: 30px;
+    background: linear-gradient(180deg, var(--res-bg) 0%, #fffdf8 42%, #fffdf8 100%);
+    box-shadow: 0 30px 80px rgba(73, 56, 32, .14);
+    animation: cardRise .58s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .talent-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: var(--res-accent);
+  }
+  .card-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 22px 28px 0;
+    color: var(--muted);
+    font-size: 8.5px;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+  }
+  .talent-hero {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 28px 28px;
+    overflow: hidden;
+  }
+  .talent-hero::after {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -50px;
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: var(--res-glow);
+    opacity: .34;
+    filter: blur(45px);
+    pointer-events: none;
+  }
+  .hero-result-copy { position: relative; z-index: 1; min-width: 0; }
+  .result-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--res-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .15em;
+  }
+  .result-label::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: var(--res-accent);
+  }
+  .result-name {
+    margin: 13px 0 8px;
+    color: var(--res-ink);
+    font-family: var(--serif);
+    font-size: clamp(42px, 7vw, 66px);
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .result-name.is-long { font-size: clamp(33px, 8.1vw, 52px); letter-spacing: -.055em; }
+  .result-family {
+    margin: 0 0 18px;
+    color: var(--res-accent);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .14em;
+  }
+  .result-slogan {
+    max-width: 450px;
+    margin: 0 0 18px;
+    color: var(--res-ink);
+    font-family: var(--serif);
+    font-size: clamp(17px, 2.2vw, 21px);
+    line-height: 1.65;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+  .result-slogan::before,
+  .result-slogan::after {
+    color: var(--res-accent);
+    font-size: 1.15em;
+    line-height: 0;
+  }
+  .result-slogan::before { content: "“"; }
+  .result-slogan::after { content: "”"; }
+  .slogan-break { display: none; }
+  .persona-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(41, 39, 34, .1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .56);
+    color: var(--res-ink);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .persona-pill b { color: var(--res-accent); font-weight: 700; }
+  .result-seal {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 130px;
+    width: 130px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    margin-top: 13px;
+    border: 1px solid rgba(41, 39, 34, .15);
+    border-radius: 50%;
+    transform: rotate(6deg);
+  }
+  .result-seal::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed rgba(41, 39, 34, .2);
+    border-radius: 50%;
+  }
+  .result-seal::after {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border-radius: 50%;
+    background: var(--res-accent);
+    opacity: .14;
+  }
+  .result-seal span {
+    position: relative;
+    z-index: 1;
+    color: var(--res-accent);
+    font-family: var(--serif);
+    font-size: 55px;
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+  .result-seal small {
+    position: absolute;
+    z-index: 1;
+    bottom: 23px;
+    color: var(--res-accent);
+    font-size: 6.5px;
+    line-height: 1.4;
+    letter-spacing: .18em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .card-body { padding: 0 28px; }
+  .section-block {
+    padding: 26px 0;
+    border-top: 1px solid rgba(41, 39, 34, .1);
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 13px;
+    color: var(--res-accent);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .section-label span {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--res-accent);
+    color: #fff;
+    font-size: 8.5px;
+    letter-spacing: 0;
+  }
+  .section-block p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.92;
+  }
+  .talent-desc {
+    color: var(--res-ink);
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.3vw, 22px);
+    line-height: 1.72;
+    font-weight: 600;
+  }
+  .talent-desc p {
+    margin: 0 0 15px;
+  }
+  .talent-desc p:last-child { margin-bottom: 0; }
+  .prose p {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.92;
+  }
+  .prose p:last-child { margin-bottom: 0; }
+  .trace {
+    margin-top: 14px !important;
+    padding-left: 13px;
+    border-left: 2px solid var(--res-glow);
+    color: var(--muted) !important;
+    font-size: 12.5px !important;
+    line-height: 1.8 !important;
+  }
+  .trait-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .trait-chip {
+    padding: 8px 12px;
+    border: 1px solid rgba(41, 39, 34, .08);
+    border-radius: 999px;
+    background: var(--res-bg);
+    color: var(--res-ink);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .egg-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 15px;
+    border: 1px dashed var(--res-accent);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, .48);
+  }
+  .egg-icon {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--res-accent);
+    color: #fff;
+    font-size: 11px;
+    margin-top: 1px;
+  }
+  .egg-box p { color: var(--res-ink); font-size: 13px; line-height: 1.75; }
+
+  .manual-block {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(41, 39, 34, .16);
+  }
+  .mini-heading {
+    margin-bottom: 3px;
+    color: var(--res-ink);
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .mini-label {
+    margin: 15px 0 9px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .role-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .role-chip {
+    padding: 7px 11px;
+    border: 1px solid rgba(41, 39, 34, .09);
+    border-radius: 9px;
+    background: var(--res-bg);
+    color: var(--res-ink);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .manual-list {
+    display: grid;
+    gap: 9px;
+  }
+  .manual-item {
+    padding: 13px 14px;
+    border: 1px solid rgba(41, 39, 34, .08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .5);
+  }
+  .manual-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    color: var(--res-accent);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+  }
+  .manual-label::before {
+    content: "";
+    width: 12px;
+    height: 1px;
+    background: var(--res-accent);
+  }
+  .manual-item p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.82;
+  }
+
+  .radar-block,
+  .advice-block {
+    padding: 24px 28px 26px;
+    border-top: 1px solid rgba(41, 39, 34, .1);
+    background: rgba(255, 255, 255, .42);
+  }
+  .advice-block { background: rgba(255, 255, 255, .28); }
+  .energy-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: var(--res-accent);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .energy-head small {
+    color: var(--muted);
+    font-size: 8.5px;
+    font-weight: 400;
+    letter-spacing: .03em;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  .radar-wrap {
+    display: grid;
+    place-items: center;
+    padding: 2px 0 0;
+  }
+  #radarChart {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    overflow: visible;
+  }
+  .radar-grid {
+    fill: none;
+    stroke: rgba(41, 39, 34, .12);
+    stroke-width: 1;
+  }
+  .radar-axis {
+    stroke: rgba(41, 39, 34, .1);
+    stroke-width: 1;
+  }
+  .radar-polygon {
+    fill: var(--res-accent);
+    fill-opacity: .17;
+    stroke: var(--res-accent);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+  .radar-dot {
+    fill: var(--res-accent);
+    stroke: #fffdf8;
+    stroke-width: 2;
+  }
+  .radar-label {
+    fill: var(--muted);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .radar-value {
+    fill: var(--res-accent);
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .radar-legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 12px;
+    margin-top: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: var(--ink-soft);
+    font-size: 10.5px;
+  }
+  .legend-dot {
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  .legend-val {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 9.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .energy-note {
+    margin: 11px 0 0;
+    color: var(--muted);
+    font-size: 9.5px;
+    line-height: 1.6;
+    letter-spacing: .02em;
+  }
+  .advice-intro {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+  .advice-list {
+    display: grid;
+    gap: 10px;
+  }
+  .advice-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 15px;
+    border: 1px solid rgba(41, 39, 34, .08);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, .55);
+  }
+  .advice-icon {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--res-bg);
+    color: var(--advice-color, var(--res-accent));
+  }
+  .advice-icon svg { width: 20px; height: 20px; }
+  .advice-copy { min-width: 0; }
+  .advice-kicker {
+    margin-bottom: 4px;
+    color: var(--advice-color, var(--res-accent));
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .advice-copy h3 {
+    margin: 0 0 4px;
+    color: var(--res-ink);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+  .advice-copy p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.78;
+  }
+  .advice-foot {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 9.5px;
+    line-height: 1.6;
+  }
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 28px 17px;
+    border-top: 1px solid rgba(41, 39, 34, .1);
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .result-actions {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    gap: 10px;
+    margin-top: 18px;
+    animation: gateIn .5s .14s ease both;
+  }
+  .result-actions .btn {
+    min-height: 52px;
+    padding: 13px 18px;
+    border-radius: 15px;
+    font-size: 13.5px;
+  }
+  .btn-copy { background: var(--ink); color: #fffaf2; box-shadow: 0 10px 22px rgba(41, 39, 34, .14); }
+  .btn-copy:hover { background: #161410; transform: translateY(-1px); }
+  .btn-share {
+    border: 1px solid rgba(41, 39, 34, .14);
+    background: rgba(255, 255, 255, .67);
+    color: var(--ink);
+  }
+  .btn-share:hover { background: #fffdf8; transform: translateY(-1px); }
+  .btn-share svg, .btn-copy svg { width: 15px; height: 15px; }
+  .retry-row { margin-top: 15px; text-align: center; }
+  .retry-link {
+    padding: 7px 2px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 11.5px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .retry-link:hover { color: var(--ink); }
+  .screenshot-hint {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 10.5px;
+    text-align: center;
+    letter-spacing: .03em;
+  }
+  .result-disclaimer {
+    max-width: 590px;
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: 9.5px;
+    line-height: 1.85;
+    text-align: center;
+  }
+
+  /* ---------- 通用小元素 ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    z-index: 100;
+    padding: 11px 17px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fffaf2;
+    box-shadow: 0 12px 28px rgba(41, 39, 34, .22);
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .copy-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: none;
+    place-items: center;
+    padding: 20px;
+    background: rgba(41, 39, 34, .38);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .copy-sheet.show { display: grid; animation: screenIn .25s ease both; }
+  .copy-panel {
+    width: min(520px, 100%);
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+    padding: 24px;
+    border: 1px solid rgba(41, 39, 34, .12);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: 0 26px 70px rgba(41, 39, 34, .22);
+  }
+  .copy-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .copy-kicker {
+    color: var(--accent-deep);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .copy-head h2 {
+    margin: 7px 0 0;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 25px;
+    line-height: 1.25;
+  }
+  .copy-close {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 20px;
+    line-height: 1;
+    transition: background .2s ease, color .2s ease;
+  }
+  .copy-close:hover { background: var(--paper); color: var(--ink); }
+  .copy-panel p {
+    margin: 12px 0 14px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .copy-area {
+    width: 100%;
+    min-height: 164px;
+    max-height: 260px;
+    resize: vertical;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f8f3ea;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.75;
+    outline: none;
+  }
+  .copy-area:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(231, 103, 76, .1); }
+  .copy-actions { display: flex; gap: 9px; margin-top: 14px; }
+  .copy-actions .btn { flex: 1; min-height: 44px; border-radius: 12px; font-size: 12.5px; }
+
+  @media (min-width: 820px) {
+    .options { grid-template-columns: 1fr 1fr; }
+    .option { min-height: 92px; padding: 17px 18px; }
+    .question-card { padding: 42px 44px; }
+  }
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-top: 30px;
+    }
+    .hero-art { min-height: 385px; margin-top: 4px; }
+    .poster { width: min(316px, 82%); }
+    .poster-q { font-size: 82px; }
+    .poster-rings { width: 200px; }
+    .poster-rings::after { inset: 38px; }
+    .float-chip { font-size: 10.5px; padding: 8px 11px; }
+    .chip-a { top: 12%; left: 3%; }
+    .chip-b { top: 55%; right: 1%; }
+    .chip-c { bottom: 4%; left: 5%; }
+    .start-footer { padding-bottom: 22px; }
+  }
+  @media (max-width: 640px) {
+    .header-meta { display: none; }
+    .hero { padding-top: 25px; padding-bottom: 14px; gap: 12px; }
+    h1 { font-size: clamp(42px, 12.2vw, 58px); }
+    .h1-prefix { margin-bottom: 14px; font-size: 11.5px; }
+    .eyebrow { margin-bottom: 16px; font-size: 10px; }
+    .lede { margin-top: 18px; font-size: 14.5px; line-height: 1.82; }
+    .cta-row { margin-top: 23px; gap: 14px; }
+    .btn-primary { width: 100%; justify-content: space-between; padding-left: 22px; padding-right: 14px; }
+    .mini-facts { width: 100%; justify-content: center; font-size: 10.5px; }
+    .hero-art { min-height: 342px; margin-top: 2px; }
+    .poster { width: min(280px, 84%); padding: 18px; }
+    .poster-q { font-size: 72px; }
+    .poster-rings { width: 176px; }
+    .poster-rings::before { inset: 14px; }
+    .poster-rings::after { inset: 33px; }
+    .poster-mid p { margin-top: 21px; font-size: 18px; }
+    .poster-top, .poster-bottom { font-size: 7.5px; }
+    .float-chip { font-size: 10px; }
+    .chip-c { display: none; }
+    .s3 { display: none; }
+    .start-footer { flex-direction: column; align-items: center; gap: 5px; padding-bottom: 20px; text-align: center; }
+
+    .quiz-wrap { padding-top: 14px; padding-bottom: 28px; }
+    .quiz-header { padding-bottom: 14px; }
+    .quiz-brand { font-size: 10px; }
+    .quiz-brand .brand-mark { width: 22px; height: 22px; }
+    .progress-block { margin-bottom: 15px; }
+    .progress-segments { gap: 2px; height: 4px; }
+    .question-card { border-radius: 23px; padding: 22px 18px 19px; }
+    .q-topline { margin-bottom: 15px; }
+    .question-text { font-size: clamp(21px, 5.8vw, 26px); line-height: 1.48; margin-bottom: 21px; }
+    .question-visual { margin-bottom: 16px; padding: 8px; border-radius: 15px; }
+    .question-visual svg { max-height: 210px; }
+    .visual-caption { font-size: 9.5px; }
+    .option { padding: 14px 14px; border-radius: 15px; font-size: 14.5px; line-height: 1.58; gap: 11px; }
+    .option-key { flex-basis: 30px; width: 30px; height: 30px; font-size: 10px; }
+    .option-check { width: 18px; height: 18px; flex-basis: 18px; }
+    .q-status { margin-top: 14px; font-size: 10.5px; }
+    .q-footer { padding-top: 10px; }
+    .key-hint { display: none; }
+    .result-gate { margin-top: 16px; padding-top: 18px; }
+
+    .result-wrap { padding-top: 14px; padding-bottom: 36px; }
+    .result-nav { padding-bottom: 13px; }
+    .talent-card { border-radius: 23px; }
+    .card-head { padding: 19px 19px 0; font-size: 7.5px; }
+    .talent-hero { padding: 22px 19px 23px; gap: 10px; }
+    .result-name { font-size: clamp(38px, 11vw, 52px); }
+    .result-family { margin-bottom: 15px; font-size: 10.5px; }
+    .result-slogan { font-size: 15.5px; line-height: 1.6; margin-bottom: 15px; }
+    .slogan-break { display: inline; }
+    .persona-pill { font-size: 10px; padding: 7px 10px; }
+    .result-seal { flex-basis: 88px; width: 88px; margin-top: 8px; }
+    .result-seal::after { inset: 13px; }
+    .result-seal span { font-size: 39px; }
+    .result-seal small { bottom: 15px; font-size: 5.5px; }
+    .card-body { padding: 0 19px; }
+    .section-block { padding: 22px 0; }
+    .section-block p { font-size: 14px; line-height: 1.86; }
+    .talent-desc { font-size: 18px !important; line-height: 1.7 !important; }
+    .talent-desc p { margin-bottom: 12px; }
+    .prose p { font-size: 14px; line-height: 1.86; }
+    .trace { font-size: 11.5px !important; }
+    .mini-heading { font-size: 18px; }
+    .manual-item { padding: 12px 13px; }
+    .manual-item p { font-size: 12.5px; line-height: 1.8; }
+    .radar-block, .advice-block { padding: 19px; }
+    .radar-legend { grid-template-columns: repeat(2, 1fr); gap: 7px 10px; }
+    .advice-card { padding: 12px; gap: 10px; }
+    .advice-icon { flex-basis: 34px; width: 34px; height: 34px; }
+    .advice-copy h3 { font-size: 15px; }
+    .advice-copy p { font-size: 11.5px; }
+    .card-foot { padding: 12px 19px 15px; font-size: 7px; }
+    .result-actions { grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+    .result-actions .btn { min-height: 48px; }
+    .screenshot-hint { margin-top: 14px; }
+    .result-disclaimer { margin-top: 17px; }
+    .copy-panel { padding: 19px; border-radius: 18px; }
+    .copy-head h2 { font-size: 22px; }
+    .copy-area { min-height: 176px; }
+  }
+  @media (max-width: 380px) {
+    .result-seal { display: none; }
+    .result-name { font-size: 37px; }
+    .question-card { padding-left: 15px; padding-right: 15px; }
+  }
+  @media (max-height: 700px) and (max-width: 640px) {
+    .quiz-wrap { padding-top: 8px; padding-bottom: 16px; }
+    .quiz-header { padding-bottom: 8px; }
+    .progress-block { margin-bottom: 10px; }
+    .question-card { padding: 17px 14px 15px; }
+    .q-topline { margin-bottom: 10px; }
+    .question-text { margin-bottom: 14px; font-size: 20px; line-height: 1.45; }
+    .question-visual { margin-bottom: 10px; padding: 6px; }
+    .question-visual svg { max-height: 150px; }
+    .option { padding: 10px 12px; border-radius: 13px; font-size: 13.5px; line-height: 1.5; }
+    .option-key { flex-basis: 27px; width: 27px; height: 27px; font-size: 9px; }
+    .q-status { min-height: 14px; margin-top: 9px; }
+    .q-footer { margin-top: 3px; padding-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .poster, .float-chip, .spark { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 数据区：题目、维度、结果都收在这里，方便统一维护 -->
+<script type="application/json" id="app-data">{
+  "dimensions": [
+    {
+      "key": "I",
+      "name": "洞察",
+      "color": "#5f8777",
+      "desc": "从细节里读懂人和事"
+    },
+    {
+      "key": "C",
+      "name": "创造",
+      "color": "#d99a4e",
+      "desc": "把灵感变成新东西"
+    },
+    {
+      "key": "L",
+      "name": "连接",
+      "color": "#df8b79",
+      "desc": "让人和情绪有落脚点"
+    },
+    {
+      "key": "D",
+      "name": "推动",
+      "color": "#7c9bc4",
+      "desc": "让事情真的动起来"
+    },
+    {
+      "key": "S",
+      "name": "策略",
+      "color": "#8b7fb3",
+      "desc": "在复杂里找到最优路径"
+    },
+    {
+      "key": "N",
+      "name": "直觉",
+      "color": "#c47f9a",
+      "desc": "凭第一感觉抓住答案"
+    }
+  ],
+  "questions": [
+    {
+      "text": "便利店排队，前面的人手机支付一直失败，后面开始有人叹气。你下意识会——",
+      "options": [
+        {
+          "text": "脑子里冒出一个更顺滑的付款流程，越想越具体",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "先安抚前面的人：“没事，慢慢来。”",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "观察队伍里谁最急、店员怎么处理",
+          "p": "I",
+          "s": "L"
+        },
+        {
+          "text": "直接问店员有没有别的付款方式",
+          "p": "D",
+          "s": "S"
+        }
+      ]
+    },
+    {
+      "text": "群里突然安静了三分钟。你会——",
+      "options": [
+        {
+          "text": "回想上一句，猜是不是有人说错话了",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "甩一个好笑的表情包，把话题救回来",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "直接问“怎么突然没人了”",
+          "p": "D",
+          "s": "L"
+        },
+        {
+          "text": "先不出声，看看谁会先接话",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "旅行前一晚，行李还没收。你通常是——",
+      "options": [
+        {
+          "text": "列好清单，按顺序装箱",
+          "p": "S",
+          "s": "D"
+        },
+        {
+          "text": "边收边想“万一用得上”，越装越多",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "先问同行的人，有没有需要我带的东西",
+          "p": "L",
+          "s": "S"
+        },
+        {
+          "text": "先装必需品，缺的到当地再买",
+          "p": "D",
+          "s": "C"
+        }
+      ]
+    },
+    {
+      "text": "朋友发来一大段吐槽，最后一句是“算了，没事”。你第一反应是——",
+      "options": [
+        {
+          "text": "听出“没事”前面那个停顿不对劲",
+          "p": "I",
+          "s": "L"
+        },
+        {
+          "text": "直接打电话过去，先陪他待一会儿",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "帮他梳理问题，问他想怎么解决",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "先判断他是想倾诉，还是想要建议",
+          "p": "S",
+          "s": "L"
+        }
+      ]
+    },
+    {
+      "text": "新开的店门口排了很长的队。你——",
+      "options": [
+        {
+          "text": "觉得排队本身挺有意思，想凑个热闹",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "观察队伍移动速度和店里空位",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "问前面的人，这家到底值不值得排",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "搜一下评价，算算时间成本再决定",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "看图作答：第一眼，你更容易看到什么？",
+      "visual": "vase",
+      "caption": "一张图可以有两种看法，凭第一眼选，没有对错。",
+      "options": [
+        {
+          "text": "花瓶的轮廓",
+          "p": "S",
+          "s": "I"
+        },
+        {
+          "text": "两张相对的脸",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "中间的空白",
+          "p": "I",
+          "s": "N"
+        },
+        {
+          "text": "整体的对称",
+          "p": "C",
+          "s": "S"
+        },
+        {
+          "text": "来回切换，两个都能看到",
+          "p": "N",
+          "s": "C"
+        }
+      ]
+    },
+    {
+      "text": "周末突然多出半天，没有安排。你会——",
+      "options": [
+        {
+          "text": "随手写点、画点，把脑子里的碎片倒出来",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "找部一直想看的片子，安静看完",
+          "p": "I",
+          "s": "C"
+        },
+        {
+          "text": "立刻出门，随便走走，先动起来",
+          "p": "D",
+          "s": "L"
+        },
+        {
+          "text": "收拾房间，顺便把最近的事情理一理",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "看到一只猫站在便利店的关东煮锅前，表情很严肃。你最先想到——",
+      "options": [
+        {
+          "text": "脑补出猫店长和关东煮的完整故事",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "拍下来发给最懂这个梗的朋友",
+          "p": "L",
+          "s": "C"
+        },
+        {
+          "text": "记住店名，改天去那家店看看能不能偶遇",
+          "p": "D",
+          "s": "C"
+        },
+        {
+          "text": "好奇店员会怎么处理这位“顾客”",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "团队里没人想当组长，气氛有点僵。你——",
+      "options": [
+        {
+          "text": "提一个不用设组长、按模块分工的办法",
+          "p": "S",
+          "s": "C"
+        },
+        {
+          "text": "先看谁有能力，只是不愿意出头",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "挨个问大家，卡点到底在哪",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "说“那我来”，先把事情转起来",
+          "p": "D",
+          "s": "L"
+        }
+      ]
+    },
+    {
+      "text": "你在陌生城市迷路，手机还剩20%电。你——",
+      "options": [
+        {
+          "text": "先回忆刚才经过的店和路牌",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "凭方向感挑一条看着对的路",
+          "p": "C",
+          "s": "D"
+        },
+        {
+          "text": "找人问路，顺便确认附近有没有充电的地方",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "打开地图，先定位再规划路线",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "手机相册里，占比最多的是——",
+      "options": [
+        {
+          "text": "天空、路人、路边奇怪的小东西",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "截图、聊天记录、需要留证据的页面",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "和朋友的合照、聚会、饭局",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "目标清单、打卡记录、进度截图",
+          "p": "D",
+          "s": "S"
+        }
+      ]
+    },
+    {
+      "text": "看电影时，你最容易先注意到——",
+      "options": [
+        {
+          "text": "角色一句前后对不上的台词",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "画面的颜色、构图和光影",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "剧情节奏是不是拖了",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "导演把镜头停在这里的用意",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "看图作答：第一眼，你觉得这团墨更像什么？",
+      "visual": "inkblot",
+      "caption": "没有标准答案，你第一眼看到什么，就选什么。",
+      "options": [
+        {
+          "text": "一只蝴蝶",
+          "p": "C",
+          "s": "N"
+        },
+        {
+          "text": "两张脸",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "一棵树",
+          "p": "N",
+          "s": "C"
+        },
+        {
+          "text": "一只猫",
+          "p": "I",
+          "s": "L"
+        },
+        {
+          "text": "一团说不清的墨",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "逛超市时，你最容易——",
+      "options": [
+        {
+          "text": "比较单价和成分表，挑性价比高的",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "看到谁爱吃的，顺手带一份",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "按清单拿完就走",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "先逛一圈，看看折扣再决定",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "计划好的出行突然下雨取消。你——",
+      "options": [
+        {
+          "text": "觉得雨天也有得玩，掏出手机拍照",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "先照顾同行人的情绪，别让气氛掉下去",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "复盘一下，下次怎么选时间更稳",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "立刻搜附近室内展和备选路线",
+          "p": "S",
+          "s": "D"
+        }
+      ]
+    },
+    {
+      "text": "约朋友吃饭，对方说“随便，都行”。你——",
+      "options": [
+        {
+          "text": "看他今天的表情，猜他其实想吃什么",
+          "p": "I",
+          "s": "L"
+        },
+        {
+          "text": "提议一家没试过的新店",
+          "p": "C",
+          "s": "D"
+        },
+        {
+          "text": "列几个选项，让他自己挑",
+          "p": "L",
+          "s": "S"
+        },
+        {
+          "text": "直接定一家，先出发再说",
+          "p": "D",
+          "s": "S"
+        }
+      ]
+    },
+    {
+      "text": "刷到一条很离谱的新闻，你的第一反应是——",
+      "options": [
+        {
+          "text": "脑补它拍成短剧会是什么样",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "先看评论区里那个很微妙的细节",
+          "p": "I",
+          "s": "C"
+        },
+        {
+          "text": "忍不住发条评论，表达一下态度",
+          "p": "D",
+          "s": "L"
+        },
+        {
+          "text": "先查来源和时间，再决定信不信",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "搬家时，你最舍不得扔的是——",
+      "options": [
+        {
+          "text": "一些“以后可能用得上”的奇怪材料",
+          "p": "C",
+          "s": "D"
+        },
+        {
+          "text": "朋友送的、不实用但舍不得的东西",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "还能用、扔了觉得浪费的旧物",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "写满旧计划、待办和目标的笔记本",
+          "p": "S",
+          "s": "D"
+        }
+      ]
+    },
+    {
+      "text": "咖啡店只剩一个靠窗位和一个角落位。你——",
+      "options": [
+        {
+          "text": "靠窗，方便看外面的人",
+          "p": "I",
+          "s": "C"
+        },
+        {
+          "text": "看同行的人想坐哪",
+          "p": "L",
+          "s": "S"
+        },
+        {
+          "text": "哪个离插座近、走动方便就坐哪",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "角落，安静，能安心做自己的事",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "朋友穿了一件不太适合他的衣服，还问你“怎么样”。你——",
+      "options": [
+        {
+          "text": "先找一处真的好看的地方夸",
+          "p": "I",
+          "s": "L"
+        },
+        {
+          "text": "用玩笑提醒，再给个搭配建议",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "先问他今天想走什么风格",
+          "p": "L",
+          "s": "S"
+        },
+        {
+          "text": "看场合和关系，决定说几分真话",
+          "p": "S",
+          "s": "L"
+        }
+      ]
+    },
+    {
+      "text": "你要学一个完全陌生的技能，第一步通常是——",
+      "options": [
+        {
+          "text": "先看教程，把整体框架捋一遍",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "先想它能怎么玩出花样",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "找个会的人带我入门",
+          "p": "L",
+          "s": "S"
+        },
+        {
+          "text": "直接上手，边做边改",
+          "p": "D",
+          "s": "C"
+        }
+      ]
+    },
+    {
+      "text": "看图作答：第一眼，你最在意画面里的什么？",
+      "visual": "doorcat",
+      "caption": "门后是什么，图里没有答案；选你第一眼在意的。",
+      "options": [
+        {
+          "text": "门缝里的黑暗",
+          "p": "I",
+          "s": "N"
+        },
+        {
+          "text": "猫的尾巴和耳朵",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "门到底有没有锁",
+          "p": "S",
+          "s": "D"
+        },
+        {
+          "text": "要不要过去看看",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "这画面像某个故事的开始",
+          "p": "C",
+          "s": "N"
+        },
+        {
+          "text": "说不上来，但有点预感",
+          "p": "N",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "团队要做一份重要的PPT，你更可能负责——",
+      "options": [
+        {
+          "text": "搭逻辑框架，定先讲什么后讲什么",
+          "p": "S",
+          "s": "I"
+        },
+        {
+          "text": "想一个让人眼前一亮的创意",
+          "p": "C",
+          "s": "D"
+        },
+        {
+          "text": "协调分工，盯大家交稿",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "上台讲，把场子撑起来",
+          "p": "D",
+          "s": "L"
+        }
+      ]
+    },
+    {
+      "text": "旅行拍照时，你更常拍——",
+      "options": [
+        {
+          "text": "有故事感的路人、招牌、光影",
+          "p": "I",
+          "s": "C"
+        },
+        {
+          "text": "和同行人的搞怪合照",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "走到哪拍到哪，记录当下",
+          "p": "D",
+          "s": "C"
+        },
+        {
+          "text": "先找构图和光线，再按快门",
+          "p": "S",
+          "s": "C"
+        }
+      ]
+    },
+    {
+      "text": "群里的两个人突然吵起来了。你——",
+      "options": [
+        {
+          "text": "先听清楚他们到底在争什么",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "发个梗图，把气氛岔开",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "私聊其中一方，问问他还好吗",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "先不站队，等冷静下来再分别聊",
+          "p": "S",
+          "s": "L"
+        }
+      ]
+    },
+    {
+      "text": "你收到一条只有“在吗”的消息。你——",
+      "options": [
+        {
+          "text": "先猜对方可能有什么事",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "回个表情包，等他自己开口",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "直接回“在，怎么了”",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "打电话过去，省得来回打字",
+          "p": "D",
+          "s": "L"
+        }
+      ]
+    },
+    {
+      "text": "看悬疑剧时，你通常是——",
+      "options": [
+        {
+          "text": "暂停，倒回去看细节",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "猜编剧下一步怎么反转",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "嫌节奏慢，直接拉到大结局",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "先看结局，再倒推前面的伏笔",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "朋友失恋了，来找你。你更可能——",
+      "options": [
+        {
+          "text": "先听他讲，不急着评价",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "讲个自己的糗事，让他先笑出来",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "带他去吃顿好的，换个心情",
+          "p": "D",
+          "s": "L"
+        },
+        {
+          "text": "帮他分析这段关系的问题出在哪",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "看图作答：图里有一群人，也有一个人站在旁边。你第一眼会先注意到谁？",
+      "visual": "group",
+      "caption": "看到谁都可以，凭第一眼选。",
+      "options": [
+        {
+          "text": "那个站在旁边的人",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "笑得最开心的人",
+          "p": "D",
+          "s": "L"
+        },
+        {
+          "text": "谁和谁站得最近",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "整个画面的气氛",
+          "p": "N",
+          "s": "C"
+        },
+        {
+          "text": "他们为什么没叫上那个人",
+          "p": "S",
+          "s": "L"
+        },
+        {
+          "text": "这画面像一张电影海报",
+          "p": "C",
+          "s": "L"
+        }
+      ]
+    },
+    {
+      "text": "你负责点外卖，大家说“随便”。你——",
+      "options": [
+        {
+          "text": "选一家没人吃过的新店，给大家惊喜",
+          "p": "C",
+          "s": "D"
+        },
+        {
+          "text": "观察大家平时爱吃什么，直接点",
+          "p": "I",
+          "s": "L"
+        },
+        {
+          "text": "发几个选项，让大家投票",
+          "p": "L",
+          "s": "S"
+        },
+        {
+          "text": "先问忌口和预算，再搭配着点",
+          "p": "S",
+          "s": "L"
+        }
+      ]
+    },
+    {
+      "text": "突然被点名发言，你脑子里第一件事是——",
+      "options": [
+        {
+          "text": "快速整理刚才听到的信息",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "想一个让人记得住的开场",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "先看大家反应，再决定怎么说",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "直接说结论，不绕弯子",
+          "p": "D",
+          "s": "S"
+        }
+      ]
+    },
+    {
+      "text": "你发现朋友对你撒了一个小谎。你——",
+      "options": [
+        {
+          "text": "先想他为什么撒这个谎",
+          "p": "I",
+          "s": "L"
+        },
+        {
+          "text": "用玩笑点他一下，看他怎么接",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "直接问“你是不是有事瞒我”",
+          "p": "D",
+          "s": "L"
+        },
+        {
+          "text": "先不拆穿，观察一下再说",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "逛展时，你更容易被哪种作品吸引——",
+      "options": [
+        {
+          "text": "细节多到可以看很久的作品",
+          "p": "C",
+          "s": "I"
+        },
+        {
+          "text": "能让人共鸣、想拍照分享的作品",
+          "p": "L",
+          "s": "C"
+        },
+        {
+          "text": "有互动、可以上手玩的作品",
+          "p": "D",
+          "s": "C"
+        },
+        {
+          "text": "主题清晰、能看出作者完整想法的作品",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "做选择时，你更常——",
+      "options": [
+        {
+          "text": "先列优缺点，再慢慢比较",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "问问身边人的意见，再综合一下",
+          "p": "L",
+          "s": "S"
+        },
+        {
+          "text": "先选一个试试，不行再换",
+          "p": "D",
+          "s": "C"
+        },
+        {
+          "text": "给自己设个截止时间，到点必须定",
+          "p": "S",
+          "s": "D"
+        }
+      ]
+    },
+    {
+      "text": "看图作答：地上有一只钱包，旁边有人在找东西。你的第一反应是——",
+      "visual": "wallet",
+      "caption": "选你最可能的第一反应，没有标准答案。",
+      "options": [
+        {
+          "text": "叫住那个人，问是不是他的",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "先看钱包里有没有证件",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "交给店员或保安",
+          "p": "S",
+          "s": "L"
+        },
+        {
+          "text": "站在原地等失主",
+          "p": "D",
+          "s": "L"
+        },
+        {
+          "text": "拍张照发到群里问问",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "先观察一下，不急着动",
+          "p": "N",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "手机电量只剩5%，充电宝也没带。你——",
+      "options": [
+        {
+          "text": "先关后台，能省一点是一点",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "赶紧把想拍的东西都拍完",
+          "p": "C",
+          "s": "D"
+        },
+        {
+          "text": "跟同行的人说“等下失联别慌”",
+          "p": "L",
+          "s": "S"
+        },
+        {
+          "text": "直接找地方借充电器，先续上命",
+          "p": "D",
+          "s": "S"
+        }
+      ]
+    },
+    {
+      "text": "回忆一段旅行，你记得最清楚的是——",
+      "options": [
+        {
+          "text": "一个很小的细节，比如风的味道",
+          "p": "I",
+          "s": "C"
+        },
+        {
+          "text": "临时起意去做的那件事",
+          "p": "C",
+          "s": "D"
+        },
+        {
+          "text": "整体行程顺不顺、有没有踩坑",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "这趟旅行有没有达到想要的效果",
+          "p": "S",
+          "s": "D"
+        }
+      ]
+    },
+    {
+      "text": "你被拉进一个全是陌生人的群。你——",
+      "options": [
+        {
+          "text": "发个带梗的自我介绍",
+          "p": "C",
+          "s": "L"
+        },
+        {
+          "text": "找个看起来好相处的人聊两句",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "直接问“这个群到底是干嘛的”",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "先翻群公告和历史消息，摸清规则",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "整理旧手机时，翻到三年前的聊天记录。你最先点开——",
+      "options": [
+        {
+          "text": "一段当时没看懂的对话，现在突然懂了",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "和很久没联系的人的聊天",
+          "p": "L",
+          "s": "I"
+        },
+        {
+          "text": "当时立下但一直没完成的flag",
+          "p": "D",
+          "s": "S"
+        },
+        {
+          "text": "一段关于未来计划的讨论，看看后来实现了没",
+          "p": "S",
+          "s": "I"
+        }
+      ]
+    },
+    {
+      "text": "最后一题，凭直觉：如果人生是一个游戏，你更想选哪种开局？",
+      "options": [
+        {
+          "text": "信息全开，隐藏线索一眼看穿",
+          "p": "I",
+          "s": "S"
+        },
+        {
+          "text": "创造模式，地图和规则都由自己造",
+          "p": "C",
+          "s": "D"
+        },
+        {
+          "text": "多人联机，和朋友一起开荒打怪",
+          "p": "L",
+          "s": "D"
+        },
+        {
+          "text": "困难模式，但能反复读档试错",
+          "p": "S",
+          "s": "D"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "microscope",
+      "name": "人间显微镜",
+      "family": "洞察 × 策略",
+      "persona": "福尔摩斯",
+      "symbol": "观",
+      "tagline": "别人看热闹，你看见的是整条线索链。",
+      "talent": [
+        "你有一种把碎片自动串成线索的能力。别人看到的是一个结果，你看到的往往是：谁先做了什么、哪句话不对劲、事情从哪一步开始偏的。",
+        "这种洞察不是刻意盘问，更像一种后台运行：你会不经意间记住细节，然后在某个瞬间把它们拼到一起，得出一个让别人惊讶的结论。"
+      ],
+      "why": [
+        "你进一家店会先看角落，听人说话会留意停顿，朋友说“没事”时，你能听出那句“没事”其实在硬撑。你对“不一致”很敏感：表情和语气对不上、说法前后有缝，你都会下意识多看一眼。",
+        "更有意思的是，你不只是看见，还会自动推演。你会想“他为什么现在说这个”“如果这一步是真的，那下一步会怎样”。所以很多时候，你不是反应快，而是提前在脑子里走过一遍。"
+      ],
+      "traits": [
+        "细节雷达",
+        "线索拼图",
+        "提前推演",
+        "嘴上随便心里有谱"
+      ],
+      "egg": "你的“我就知道”不是马后炮，是大脑提前跑完了流程；你只是懒得把推理过程从头讲一遍。",
+      "primary": "I",
+      "secondary": "S",
+      "weights": {
+        "I": 5,
+        "S": 3.6,
+        "C": 1.5,
+        "L": 1.2,
+        "D": 1,
+        "N": 1.2
+      },
+      "palette": {
+        "bg": "#eef4ef",
+        "soft": "#dcebe2",
+        "ink": "#24362f",
+        "accent": "#5f8777",
+        "glow": "#b9d6c7"
+      },
+      "deep": [
+        "你的天赋核心不是“多疑”，而是对信息的高分辨率。你适合在混乱里找秩序，在别人忽略的地方发现关键变量。你给出的判断往往不是拍脑袋，而是很多小证据在背后悄悄支撑。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "复盘、排查、用户研究、内容审核、需要看穿表面信息的协作；别人越觉得“说不清”，你越容易找到线头。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你不是冷漠的旁观者。你观察得细，是因为在意事情能不能变好；你指出问题，往往比谁都希望它被解决。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "不是所有细节都需要立刻得出结论。偶尔把“我看出来了”留在心里，给别人一点自己开口的空间，你的洞察会更有分量。"
+        }
+      ],
+      "roles": [
+        "复盘者",
+        "细节侦探",
+        "用户研究",
+        "内容审稿"
+      ]
+    },
+    {
+      "id": "strategist",
+      "name": "幕后棋手",
+      "family": "策略 × 洞察",
+      "persona": "诸葛亮",
+      "symbol": "局",
+      "tagline": "你不出手的时候，通常已经在算下一步。",
+      "talent": [
+        "你擅长把复杂局面拆成一张路线图。别人看到的是眼前这一步，你会同时看到代价、顺序、退路和下一步。",
+        "你不一定是最先开口的人，但往往是心里最有数的人。你习惯先让信息在脑子里过一遍，再决定把哪张牌打出去。"
+      ],
+      "why": [
+        "你不太爱抢第一个发言，但心里常有一张“如果A，那就B”的地图。别人急着选，你先看代价；大家乱成一团，你默默把顺序、资源和退路排好。",
+        "你对“局面”很敏感：谁和谁的利益不一致、哪一步现在不能动、什么资源可以先换。你不是没有立场，只是更愿意在合适的时机用合适的方式表达。"
+      ],
+      "traits": [
+        "走一步看三步",
+        "Plan B收藏家",
+        "低调操盘",
+        "关键时刻拍板"
+      ],
+      "egg": "你手机备忘录里，可能躺着三个人生备用方案；其中两个连你自己都觉得“应该用不上”。",
+      "primary": "S",
+      "secondary": "I",
+      "weights": {
+        "S": 5,
+        "I": 3.8,
+        "D": 1.5,
+        "L": 1.2,
+        "C": 0.8,
+        "N": 1.0
+      },
+      "palette": {
+        "bg": "#f2edf7",
+        "soft": "#e3d9ef",
+        "ink": "#332c45",
+        "accent": "#7d6a9e",
+        "glow": "#cbbce0"
+      },
+      "deep": [
+        "你的天赋核心是“延迟判断”。你愿意多等一会儿，让信息更完整，再做出更稳的选择。这种耐心在快节奏里很稀缺，也让你常常成为那个真正把事情落地的人。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "需要排优先级、做取舍、协调资源、收拾复杂局面的时刻；越乱，你越能看出先动哪里。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你不是天生冷静，只是知道慌没有用。你把情绪放在一边，不是因为不在意，而是因为你在替大家兜底。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "别把所有人的下一步都替他们想完。偶尔把计划说出来，让别人一起承担，你会轻松很多，也不会被误解成“什么都自己决定”。"
+        }
+      ],
+      "roles": [
+        "操盘手",
+        "项目规划",
+        "资源配置",
+        "幕后军师"
+      ]
+    },
+    {
+      "id": "alchemist",
+      "name": "灵感炼金术士",
+      "family": "创造 × 洞察",
+      "persona": "达芬奇",
+      "symbol": "造",
+      "tagline": "你把不相干的东西，炼成了新世界。",
+      "talent": [
+        "你有一种把旧素材重新组合成新东西的能力。别人看到的是不相干的两件事，你却能找到它们之间那条隐秘的线。",
+        "你的脑子里像开了很多个浏览器标签：画面、声音、句子、奇怪的联想会同时在线。你不是为了特别而特别，只是很难停止“还能怎么玩”的思考。"
+      ],
+      "why": [
+        "看到云会想到棉花糖，听到一首歌会脑补一整部电影。别人问“这有什么用”，你已经在想“它还能怎么用”。你对世界的好奇不是走马观花，而是会往深处钻。",
+        "你常常在一个很普通的瞬间突然来灵感：洗澡、走路、快睡着的时候。那不是巧合，是你的大脑一直在后台整理素材，等一个合适的时机把它们接上。"
+      ],
+      "traits": [
+        "脑洞永动",
+        "审美在线",
+        "跨界缝合",
+        "灵感捕手"
+      ],
+      "egg": "你的收藏夹和购物车一样，主打一个“以后总会有用”；其中至少有三样东西，你已经忘了当初为什么收藏。",
+      "primary": "C",
+      "secondary": "I",
+      "weights": {
+        "C": 5,
+        "I": 3.6,
+        "D": 1.4,
+        "L": 1,
+        "S": 0.8,
+        "N": 2.0
+      },
+      "palette": {
+        "bg": "#fbf0df",
+        "soft": "#f4e0c2",
+        "ink": "#4a3527",
+        "accent": "#c9823d",
+        "glow": "#ecc58e"
+      },
+      "deep": [
+        "你的天赋核心是“连接力”。你真正的稀缺之处，不是点子多，而是能把不同领域的经验翻译成同一种语言，再长出一个新的东西。你适合做从0到1的事，也适合给旧东西第二次生命。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "创意发想、内容创作、产品早期、品牌表达、需要跨界联想的项目；越没有标准答案，你越有空间。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来随性，其实对“好不好”很挑剔。你脑子里有一套自己的审美标准，只是不常拿出来说服别人。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "灵感多不等于都要做。给想法设一个“先做哪个”的筛选器，你的创造力才会从“很有趣”变成“真的成立”。"
+        }
+      ],
+      "roles": [
+        "创意策划",
+        "内容创作者",
+        "产品发起人",
+        "跨界连接者"
+      ]
+    },
+    {
+      "id": "dreamer",
+      "name": "氛围造梦师",
+      "family": "创造 × 连接",
+      "persona": "宫崎骏",
+      "symbol": "梦",
+      "tagline": "你在的地方，日常会自动长出一点童话。",
+      "talent": [
+        "你有一种把普通场景变成好心情现场的能力。不是刻意搞气氛，而是你很自然地把细节、节奏和情绪调到让人舒服的频道。",
+        "你会记得朋友随口说过的小愿望，会在普通晚饭里加一点仪式感，也会在大家都没劲的时候，抛出一个奇怪但好玩的话题。"
+      ],
+      "why": [
+        "你对“气氛”很敏感：谁被冷落了、哪句话让空气变硬、什么时候该换个话题。你不一定最吵，但你在场的时候，大家会慢慢放松下来。",
+        "你的创造力不是用来炫技的，而是用来照顾人的。你会把一个小空间布置得有趣，把一段普通时间过得有记忆点，让身边的人觉得“今天好像有点不一样”。"
+      ],
+      "traits": [
+        "氛围调色盘",
+        "细节浪漫",
+        "治愈系脑洞",
+        "情绪场景化"
+      ],
+      "egg": "你收藏的那些“无用可爱”，总有一天会救活某个低气压下午；你只是没想到会这么快。",
+      "primary": "C",
+      "secondary": "L",
+      "weights": {
+        "C": 4.8,
+        "L": 3.8,
+        "I": 1.8,
+        "D": 1.2,
+        "S": 0.8,
+        "N": 1.8
+      },
+      "palette": {
+        "bg": "#eaf3f6",
+        "soft": "#d8e9ef",
+        "ink": "#2e4854",
+        "accent": "#5f8fa4",
+        "glow": "#b9d7e2"
+      },
+      "deep": [
+        "你的天赋核心是“情绪场景化”。你能把看不见的感受，变成看得见、待得住的空间和时刻。这种能力在内容、活动、品牌、社群和关系里都很稀缺，因为你做的不是热闹，而是让人愿意停留。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "活动策划、社群氛围、内容表达、空间布置、需要让人放松和靠近的场合；你很适合做“体验”而不是“流程”。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你不是永远能量满格，只是很会观察什么时候该给一点光。你也会累，只是常常先把自己的那部分收起来。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "别把“让所有人舒服”变成你的默认任务。偶尔允许气氛安静下来，也允许自己不做那个一直造梦的人。"
+        }
+      ],
+      "roles": [
+        "体验设计",
+        "活动策划",
+        "社群主理人",
+        "内容氛围担当"
+      ]
+    },
+    {
+      "id": "translator",
+      "name": "情绪翻译官",
+      "family": "连接 × 洞察",
+      "persona": "哆啦A梦",
+      "symbol": "译",
+      "tagline": "别人说不出口的那句话，你能听见。",
+      "talent": [
+        "你有一种接住情绪、翻译心事的能力。很多别人说不出口的话，到你这儿会自动变成可理解的句子。",
+        "你不一定马上给建议，但你会先让对方感觉“我被听见了”。这种能力听起来 soft，实际上非常稀缺，因为它需要同时具备敏感、耐心和边界。"
+      ],
+      "why": [
+        "你很容易察觉谁在强撑、谁在话里藏话。对方说“我没事”，你会听出他是在等一个安全的开口；对方说“随便”，你会知道他其实有偏好，只是不想麻烦别人。",
+        "你给安慰的方式通常不重，不会强行灌鸡汤，也不会急着把对方拉出情绪。你更像是递过去一把椅子：先坐下，慢慢说。"
+      ],
+      "traits": [
+        "共情雷达",
+        "温柔边界感",
+        "情绪解码",
+        "人群静音键"
+      ],
+      "egg": "你安慰人最常说“我懂”，而且你是真的懂；只是有时候，你也希望有人对你说同样的话。",
+      "primary": "L",
+      "secondary": "I",
+      "weights": {
+        "L": 5,
+        "I": 3.8,
+        "C": 1.4,
+        "S": 1,
+        "D": 0.8,
+        "N": 2.2
+      },
+      "palette": {
+        "bg": "#eef5ed",
+        "soft": "#dcebdd",
+        "ink": "#31463a",
+        "accent": "#6b8f73",
+        "glow": "#c3dcc6"
+      },
+      "deep": [
+        "你的天赋核心是“情绪解码”。你不仅能感受到情绪，还能分辨它从哪来、需要什么。这让你在关系里很有安全感。真正的难点不是理解别人，而是别把别人的情绪都当成自己的责任。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "需要倾听、协调、安抚、翻译需求的场合；用户沟通、团队管理、内容表达、亲密关系里都很吃香。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你不是没有脾气，只是常常先处理别人的感受。你对“被理解”的需求，其实不比别人少。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "你可以接住别人，但不必接住所有人。把“我在”留一点给自己，你的共情才不会变成消耗。"
+        }
+      ],
+      "roles": [
+        "倾听者",
+        "用户沟通",
+        "团队润滑剂",
+        "内容共情担当"
+      ]
+    },
+    {
+      "id": "charger",
+      "name": "人形充电宝",
+      "family": "连接 × 推动",
+      "persona": "路飞",
+      "symbol": "燃",
+      "tagline": "你一出现，大家的电量就自动回血。",
+      "talent": [
+        "你有一种把人和人点燃、把气氛推起来的能力。你身上有一种很直接的感染力，能让原本犹豫的人愿意迈出第一步。",
+        "你不喜欢端着，开心的时候会真的笑出声。有人丧，你会拉他出门；局面冷，你会第一个抛梗。你的能量不是表演出来的，是会把周围人带动的。"
+      ],
+      "why": [
+        "你处理情绪的方式很直接：不开心就说，开心就笑，朋友需要就出现。你不一定讲得出很多大道理，但你会用行动告诉对方“我在”。",
+        "你很容易成为一个小团体的发动机：提议、召集、破冰、把大家从沙发上拽起来。你不是不知道麻烦，只是觉得“先动起来，很多事就没那么难”。"
+      ],
+      "traits": [
+        "阳光外放",
+        "义气上头",
+        "行动派安慰",
+        "人形充电宝"
+      ],
+      "egg": "你的“走，我带你去吃好吃的”是最高级别的心理治疗；如果一顿不够，你会说“那就两顿”。",
+      "primary": "L",
+      "secondary": "D",
+      "weights": {
+        "L": 4.8,
+        "D": 3.8,
+        "C": 1.5,
+        "I": 1,
+        "S": 0.8,
+        "N": 1.5
+      },
+      "palette": {
+        "bg": "#fdf0e6",
+        "soft": "#f8ddcb",
+        "ink": "#53362a",
+        "accent": "#d97550",
+        "glow": "#f0b797"
+      },
+      "deep": [
+        "你的天赋核心是“行动型连接”。你不只是让人觉得温暖，你还能把温暖变成行动。很多关系缺的不是道理，而是有人先说“走，我们去”。你恰好就是那个人。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "需要破冰、启动、带动士气的场合；团队初期、朋友聚会、内容直播、需要有人先迈第一步的项目。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来没心没肺，其实很在意身边人的状态。你把自己的低落藏起来，不是因为不难受，而是不想让气氛更沉。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "你可以给别人充电，但别忘了给自己留插座。偶尔说一句“今天我也需要被陪一下”，不会影响你发光。"
+        }
+      ],
+      "roles": [
+        "气氛发动机",
+        "破冰者",
+        "团队鼓舞者",
+        "行动派伙伴"
+      ]
+    },
+    {
+      "id": "architect",
+      "name": "关系架构师",
+      "family": "连接 × 策略",
+      "persona": "赫敏·格兰杰",
+      "symbol": "网",
+      "tagline": "你总能把人和人，悄悄接成一张网。",
+      "talent": [
+        "你有一种让关系顺畅运转、让合作自然发生的能力。你像一张隐形网络的路由器，知道谁和谁该在什么时候被连起来。",
+        "你记得住谁和谁熟、谁最近需要什么，也懂得在合适的时机把两个人拉到一起。你不一定站C位，但很多局能成，是因为你在中间轻轻推了一把。"
+      ],
+      "why": [
+        "你在群里不一定话最多，但你常常是那个知道“这件事该找谁”的人。你会留意关系里的细微变化：谁最近沉默了、谁和谁之间有点别扭、哪句话适合私下说。",
+        "你关心的不只是热闹，还有大家能不能真的待得舒服。你会提前订好位置、确认时间、照顾落单的人，也会在冲突发生时先稳住局面。"
+      ],
+      "traits": [
+        "人脉路由器",
+        "场合读空气",
+        "靠谱兜底",
+        "关系设计"
+      ],
+      "egg": "你的通讯录不是列表，是一张隐藏的资源地图；你甚至记得三年前谁说过“以后可以找我”。",
+      "primary": "L",
+      "secondary": "S",
+      "weights": {
+        "L": 4.6,
+        "S": 3.8,
+        "D": 1.6,
+        "I": 1.2,
+        "C": 1,
+        "N": 1.4
+      },
+      "palette": {
+        "bg": "#eef2fb",
+        "soft": "#dfe7f7",
+        "ink": "#303d58",
+        "accent": "#6f86b4",
+        "glow": "#c3d0e9"
+      },
+      "deep": [
+        "你的天赋核心是“关系设计”。你不是简单地会社交，而是能在不显眼的地方调整结构：让信息流到该去的地方，让合适的人被看见，让合作少一点摩擦。这是一种很高级的软实力。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "需要协调多方、撮合合作、管理社群、组织复杂活动的场合；你适合做那个让系统顺滑运转的人。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来八面玲珑，其实有自己的边界和判断。你不是对谁都好，而是知道什么时候该帮、帮到什么程度。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "别把“我来协调”变成默认选项。偶尔把连接别人的任务交出去，你会发现关系不会散，你也会轻松很多。"
+        }
+      ],
+      "roles": [
+        "关系协调者",
+        "社群运营",
+        "合作撮合者",
+        "团队连接器"
+      ]
+    },
+    {
+      "id": "breaker",
+      "name": "破局玩家",
+      "family": "推动 × 策略",
+      "persona": "钢铁侠",
+      "symbol": "破",
+      "tagline": "规则卡住的时候，你已经在找出口。",
+      "talent": [
+        "你有一种把“不可能”拆成“先试试”的能力。你擅长在死胡同里找到一扇没标门的出口，然后把大家从“怎么办”带到“先做这一步”。",
+        "你讨厌无效内耗，遇到问题第一反应是“那怎么办”。别人还在讨论可行性，你已经列出第一步；路走不通，你会换工具、换路径，甚至换一个题。"
+      ],
+      "why": [
+        "你不是不怕失败，只是更怕原地打转。你对“卡住”的容忍度很低，会本能地寻找下一个可动的点。你相信很多问题不是想出来的，是做出来的。",
+        "你拍板的时候看起来果断，其实背后通常已经快速算过一轮：最坏会怎样、我能不能兜住、如果不行下一步换什么。你的行动力不是莽，是带着预案的推进。"
+      ],
+      "traits": [
+        "目标感强",
+        "敢拍板",
+        "反内耗",
+        "带预案的行动派"
+      ],
+      "egg": "你的人生词典里，“再想想”后面通常跟着一份行动清单；如果清单太长，你会先划掉一半。",
+      "primary": "D",
+      "secondary": "S",
+      "weights": {
+        "D": 5,
+        "S": 3.6,
+        "C": 1.8,
+        "L": 1.2,
+        "I": 1,
+        "N": 1.0
+      },
+      "palette": {
+        "bg": "#f3eee9",
+        "soft": "#e9ded4",
+        "ink": "#36312c",
+        "accent": "#a0693d",
+        "glow": "#d9b99a"
+      },
+      "deep": [
+        "你的天赋核心是“破局式行动”。你真正的价值不只是执行，而是能在资源不够、方向不明的时候，先把事情推到一个可以继续的位置。很多团队缺的不是想法，而是你这种“先动起来”的人。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "项目卡壳、需要从0到1、资源有限但必须推进、需要有人拍板的时候；越难，你越想试试。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来强势，其实很在意结果能不能成。你催进度、改方案，不是为了证明自己，而是不想让大家的时间白费。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "不是所有问题都要立刻解决。偶尔允许事情在不确定里多待一会儿，你会少一点消耗，团队也会多一点参与感。"
+        }
+      ],
+      "roles": [
+        "破局者",
+        "项目推进",
+        "创业合伙人",
+        "危机处理"
+      ]
+    },
+    {
+      "id": "romantic",
+      "name": "生活浪漫家",
+      "family": "创造 × 推动",
+      "persona": "苏东坡",
+      "symbol": "活",
+      "tagline": "再普通的日子，也能被你过出一个彩蛋。",
+      "talent": [
+        "你有一种把生活过得有滋有味、还能带动别人的能力。你总能在普通日子里找到一点值得庆祝的东西，并把那点光分给身边的人。",
+        "你会在加班夜给自己加一颗蛋，会把下雨天改写成“今日限定白噪音”，会把一次失败讲成以后能下酒的笑话。你的浪漫不是花钱，而是对日常的再创作。"
+      ],
+      "why": [
+        "你对“生活的质感”很敏感：一顿饭怎么吃、一段路怎么走、一个普通的周末怎么过。你不一定追求宏大，但你很会让当下变得值得。",
+        "你也有糟心的时候，只是你擅长把日子重新调味。你不是强行乐观，而是知道事情已经这样了，至少可以决定今天怎么过。"
+      ],
+      "traits": [
+        "苦中作乐",
+        "生活美学",
+        "说走就走",
+        "日常再创作"
+      ],
+      "egg": "你拍的食物照片，可能比食物本身还香；你讲的那家店，朋友去了之后通常会说“确实”。",
+      "primary": "C",
+      "secondary": "D",
+      "weights": {
+        "C": 4.4,
+        "D": 3.8,
+        "L": 2,
+        "I": 1.2,
+        "S": 0.8,
+        "N": 1.8
+      },
+      "palette": {
+        "bg": "#fbf0ef",
+        "soft": "#f3dcd9",
+        "ink": "#513a38",
+        "accent": "#b66f6b",
+        "glow": "#e6bcb8"
+      },
+      "deep": [
+        "你的天赋核心是“日常再创作”。你能把资源有限的生活，过出属于自己的叙事。这种能力会让人愿意靠近你，因为你身上有一种“日子还能这样过”的松弛感。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "内容表达、生活方式品牌、活动体验、朋友聚会、需要把普通事做出记忆点的场合。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来随遇而安，其实对“怎么活”有自己的标准。你不是不努力，只是不想把生活全部交给效率。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "别把“把一切过好”变成新的压力。偶尔允许日子普通一点、潦草一点，你的浪漫不会因此减少。"
+        }
+      ],
+      "roles": [
+        "生活方式主理人",
+        "内容表达者",
+        "体验策划",
+        "朋友局灵魂"
+      ]
+    },
+    {
+      "id": "collector",
+      "name": "故事收藏家",
+      "family": "洞察 × 创造",
+      "persona": "安徒生",
+      "symbol": "藏",
+      "tagline": "你收集别人略过的瞬间，再把它们讲成故事。",
+      "talent": [
+        "你有一种从日常里打捞故事、再讲给别人听的能力。你记得住那些别人以为不重要的小事，并能把它们变成有画面的叙述。",
+        "你会记得某年夏天的风、朋友一句奇怪的梦话、路边一只很有戏的猫。这些碎片在你脑子里不散场，最后总能变成一个有画面的段子或故事。"
+      ],
+      "why": [
+        "你对“细节里的情绪”很敏感。你不是单纯记性好，而是会记住当时的氛围、光线、语气，以及那件事为什么让你在意。",
+        "你讲故事时，听的人会突然觉得：原来生活这么有意思。你擅长把平凡的事讲出一点命运感，也擅长在别人没注意的地方找到共鸣。"
+      ],
+      "traits": [
+        "记忆胶片",
+        "叙事天赋",
+        "细节上头",
+        "经验翻译者"
+      ],
+      "egg": "你讲一件事，铺垫可能有点长，但结尾通常很值；朋友一边说“你直接说重点”，一边还是听完了。",
+      "primary": "I",
+      "secondary": "C",
+      "weights": {
+        "I": 4.8,
+        "C": 4.2,
+        "L": 2.2,
+        "S": 1,
+        "D": 0.8,
+        "N": 1.6
+      },
+      "palette": {
+        "bg": "#f2f2e7",
+        "soft": "#e5e4ce",
+        "ink": "#34433d",
+        "accent": "#7c8a5b",
+        "glow": "#cdd3a9"
+      },
+      "deep": [
+        "你的天赋核心是“经验叙事化”。你能把私人感受翻译成别人也能进入的故事。这种能力在内容、品牌、写作、纪录片、社群表达里都很珍贵，因为你不是在讲道理，而是在让人看见。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "写作、内容创作、品牌故事、访谈、纪录片、需要把复杂感受讲清楚的场合。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来安静，其实内心有很多戏。你不是活在回忆里，只是习惯从过去里打捞能照亮现在的部分。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "不是所有故事都要一次讲完。给自己留一点不解释的空间，你的表达会更有余味。"
+        }
+      ],
+      "roles": [
+        "故事讲述者",
+        "内容创作者",
+        "品牌叙事",
+        "访谈记录者"
+      ]
+    },
+    {
+      "id": "navigator",
+      "name": "目标导航仪",
+      "family": "推动 × 洞察",
+      "persona": "柯南",
+      "symbol": "航",
+      "tagline": "你不是走得快，你是知道下一步该往哪走。",
+      "talent": [
+        "你有一种把模糊目标变成可走路线图的能力。别人还在说“我想做成”，你已经会问：现在在哪、下一步去哪、路上可能卡在哪。",
+        "你不是盲目冲刺的人。你更像一个边跑边看地图的导航仪：先确定方向，再用一个个小动作把目标往前推。"
+      ],
+      "why": [
+        "你拿到一个任务，第一反应通常不是“好难”，而是“先做哪一步”。你会自动拆顺序、找关键点，也会在别人还在犹豫时先试一个小动作。",
+        "你对“无效努力”很敏感。你不太愿意把时间花在看起来忙、其实没有推进的事情上，所以你常常会问“这一步到底解决什么”。"
+      ],
+      "deep": [
+        "你的天赋核心是“目标可视化”。你能把远处的目标变成近处可执行的下一步，这种能力会让团队从讨论状态进入行动状态。你既看方向，也看脚下。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "项目启动、目标拆解、进度推进、需要有人把“想做”变成“先做”的时刻。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来很有方向感，其实也会犹豫。只是你更愿意用行动换信息，而不是在原地想完所有可能。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "别把所有路线都自己扛。把地图摊开，让别人也参与规划，你会走得更远。"
+        }
+      ],
+      "roles": [
+        "目标拆解",
+        "项目推进",
+        "行动规划",
+        "破局导航"
+      ],
+      "traits": [
+        "目标导航",
+        "拆解高手",
+        "先动再调",
+        "方向感在线"
+      ],
+      "egg": "你的人生导航里，常备一句提示：“前方拥堵，但可以绕路。”",
+      "primary": "D",
+      "secondary": "I",
+      "weights": {
+        "D": 4.8,
+        "I": 4.0,
+        "S": 2.2,
+        "L": 1.2,
+        "C": 1.0,
+        "N": 1.4
+      },
+      "palette": {
+        "bg": "#e9f3f2",
+        "soft": "#d3e8e5",
+        "ink": "#24423e",
+        "accent": "#4f8b84",
+        "glow": "#b2d8d2"
+      }
+    },
+    {
+      "id": "inventor",
+      "name": "规则发明家",
+      "family": "策略 × 创造",
+      "persona": "爱迪生",
+      "symbol": "则",
+      "tagline": "别人适应规则，你顺手把规则改得更好用。",
+      "talent": [
+        "你有一种设计规则、改造系统的能力。别人想办法适应现有流程，你会想：这个流程本身能不能更好用？",
+        "你擅长把混乱的步骤整理成一套可复用的方法，也擅长在规则太死的时候，发明一个新玩法绕过去。"
+      ],
+      "why": [
+        "你看到重复出现的麻烦，会本能地想“能不能一劳永逸”。你会做模板、定规则、搭流程，让别人少走你走过的弯路。",
+        "你不是为了复杂而复杂。你真正在意的是“这样是不是更顺”，所以你会不断改版本，直到它真的省事。"
+      ],
+      "deep": [
+        "你的天赋核心是“系统思维 + 发明欲”。你不满足于解决一次问题，更想造出一个让问题少发生的结构。你适合从0到1搭规则，也适合把旧系统翻新。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "流程设计、产品机制、团队协作规则、需要从混乱里长出一套方法的时候。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来理性，其实很在意人用起来舒不舒服。你改规则不是为了控制，而是为了让大家少一点摩擦。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "规则是给人用的，不是给人供着的。定期删掉那些已经不好用的条款，你的系统才会一直活着。"
+        }
+      ],
+      "roles": [
+        "流程设计",
+        "产品机制",
+        "系统搭建",
+        "规则优化"
+      ],
+      "traits": [
+        "规则发明",
+        "流程脑",
+        "系统思维",
+        "一劳永逸"
+      ],
+      "egg": "你看到别人重复填同一张表，会忍不住想：“这玩意儿明明可以自动生成。”",
+      "primary": "S",
+      "secondary": "C",
+      "weights": {
+        "S": 4.8,
+        "C": 4.0,
+        "D": 2.0,
+        "I": 1.8,
+        "L": 1.0,
+        "N": 1.2
+      },
+      "palette": {
+        "bg": "#f5efe5",
+        "soft": "#eadcc7",
+        "ink": "#40362a",
+        "accent": "#a97a43",
+        "glow": "#dec49d"
+      }
+    },
+    {
+      "id": "maker",
+      "name": "细节造物者",
+      "family": "创造 × 推动",
+      "persona": "鲁班",
+      "symbol": "作",
+      "tagline": "你相信好东西，是一点点做出来的。",
+      "talent": [
+        "你有一种把想法做成实物、把细节打磨到位的能力。你不满足于“差不多”，你会想再试一次，让它真的成立。",
+        "你喜欢动手、喜欢看东西从无到有。你对材质、结构、手感这些很具体的东西有天然的敏感。"
+      ],
+      "why": [
+        "你看到一件东西，会先想“它是怎么做的”；遇到一个问题，会想“我能不能做一个”。你不太怕试错，因为你知道手比脑子更容易发现真问题。",
+        "你对细节的耐心很足。别人觉得可以交差了，你还能看出哪里差一点，然后默默改到顺眼为止。"
+      ],
+      "deep": [
+        "你的天赋核心是“具象化”。你能把抽象的想法变成可触摸的成品，也能在一次次打磨里把普通东西做出质感。你适合做产品、手作、内容，也适合做那个把创意落地的人。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "产品打磨、手作、原型制作、需要把创意变成可交付成品的项目。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来安静，其实手和脑子都停不下来。你不是慢，你是在把细节做对。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "别为了完美一直改到不敢交付。先做一个能用的版本，再让它变好，你的作品才有机会被看见。"
+        }
+      ],
+      "roles": [
+        "产品打磨",
+        "手作创作者",
+        "原型制作",
+        "细节落地"
+      ],
+      "traits": [
+        "动手派",
+        "细节控",
+        "作品感",
+        "把想法做出来"
+      ],
+      "egg": "你家的抽屉里，可能有一件“再改一下就能用”的半成品；它已经放了三年。",
+      "primary": "C",
+      "secondary": "D",
+      "weights": {
+        "C": 4.8,
+        "D": 3.8,
+        "I": 2.2,
+        "S": 1.2,
+        "L": 1.0,
+        "N": 1.2
+      },
+      "palette": {
+        "bg": "#f8efe7",
+        "soft": "#f0ded0",
+        "ink": "#4a372b",
+        "accent": "#b3784d",
+        "glow": "#e3c3a6"
+      }
+    },
+    {
+      "id": "intuitive",
+      "name": "直觉捕手",
+      "family": "直觉 × 洞察",
+      "persona": "小王子",
+      "symbol": "感",
+      "tagline": "你说不清为什么，但你就是知道。",
+      "talent": [
+        "你有一种先于解释的直觉。你说不清为什么，但常常在第一时间就感到“哪里对”“哪里不对”。",
+        "你对气氛、眼神、语气里的细微变化很敏感，能在信息还不完整的时候，先抓住一个大概的方向。"
+      ],
+      "why": [
+        "你经常在别人还在分析时，心里已经有一个答案。事后回头看，那个答案往往八九不离十。",
+        "你不是不重视逻辑，只是你的逻辑先在身体里跑了一遍。你会先感觉到，再用语言把它翻译出来。"
+      ],
+      "deep": [
+        "你的天赋核心是“快速整合”。你的大脑会把很多没被说出来的信息一起处理，最后给你一个“就是感觉”的结果。这种能力适合需要判断人、氛围和方向的场景。"
+      ],
+      "manual": [
+        {
+          "label": "高光场景",
+          "text": "识人、氛围判断、内容方向、需要快速做初步判断的场合。"
+        },
+        {
+          "label": "别人没看出来的你",
+          "text": "你看起来随性，其实一直在感受。你不是没有依据，只是依据还没变成一句完整的话。"
+        },
+        {
+          "label": "给你的小提醒",
+          "text": "直觉很准，但也需要事实校准。把第一感觉记下来，再用一点信息验证，你会更稳。"
+        }
+      ],
+      "roles": [
+        "直觉判断",
+        "氛围感知",
+        "内容方向",
+        "人际雷达"
+      ],
+      "traits": [
+        "第一感觉",
+        "氛围雷达",
+        "先感后想",
+        "说不清但很准"
+      ],
+      "egg": "你经常说完“我感觉不对”之后，过三天收到一条消息：“你说得对。”",
+      "primary": "N",
+      "secondary": "I",
+      "weights": {
+        "N": 4.8,
+        "I": 4.0,
+        "C": 2.2,
+        "L": 1.8,
+        "D": 1.0,
+        "S": 0.8
+      },
+      "palette": {
+        "bg": "#f7edf0",
+        "soft": "#efdbe2",
+        "ink": "#4a303a",
+        "accent": "#b06f85",
+        "glow": "#e2bdc8"
+      }
+    }
+  ]
+}</script>
+
+<!-- 登录页 -->
+<section id="loginScreen" class="screen active">
+  <div class="login-inner">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span>隐藏天赋研究所</span>
+      </div>
+      <div class="header-meta">
+        <span class="dot"></span>
+        <span>Private access · 8-digit code</span>
+      </div>
+    </header>
+
+    <main class="login-main">
+      <div class="login-card">
+        <div class="login-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
+        </div>
+        <div class="login-kicker">Private entrance</div>
+        <h1 class="login-title">先对个暗号</h1>
+        <p class="login-lead">请输入 8 位数字密码</p>
+
+        <div class="passcode" id="passcode" role="group" aria-label="八位数字密码输入框">
+          <input class="passcode-box" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" spellcheck="false" aria-label="密码第 1 位">
+          <input class="passcode-box" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" spellcheck="false" aria-label="密码第 2 位">
+          <input class="passcode-box" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" spellcheck="false" aria-label="密码第 3 位">
+          <input class="passcode-box" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" spellcheck="false" aria-label="密码第 4 位">
+          <input class="passcode-box" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" spellcheck="false" aria-label="密码第 5 位">
+          <input class="passcode-box" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" spellcheck="false" aria-label="密码第 6 位">
+          <input class="passcode-box" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" spellcheck="false" aria-label="密码第 7 位">
+          <input class="passcode-box" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="off" spellcheck="false" aria-label="密码第 8 位">
+        </div>
+
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button type="button" class="btn btn-primary login-btn" id="loginBtn">
+          <span>进入测试</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+        <p class="login-note">密码只用于本次进入，不会上传或保存。</p>
+      </div>
+    </main>
+
+    <footer class="start-footer">
+      <span><i></i>不用注册 · 不上传 · 只留在当前页面</span>
+      <span>输入暗号，查看你的隐藏天赋</span>
+    </footer>
+  </div>
+</section>
+
+<!-- 首页 -->
+<section id="startScreen" class="screen">
+  <div class="start-inner">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span>隐藏天赋研究所</span>
+      </div>
+      <div class="header-meta">
+        <span class="dot"></span>
+        <span>40 scenes · 3 min</span>
+      </div>
+    </header>
+
+    <main class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span>一场关于下意识的小测试</div>
+        <h1>
+          <span class="h1-prefix">测一测｜</span>
+          <span class="h1-line">你有哪些</span>
+          <span class="h1-line"><span class="h1-last"><span class="highlight">隐藏天赋</span><span class="h1-star">✦</span></span></span>
+        </h1>
+        <p class="lede">
+          40 个生活里的小瞬间，没有标准答案。凭第一反应选，看看你习以为常的那部分自己，其实<strong>有多特别</strong>。
+        </p>
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary" id="startBtn">
+            <span>开始测试</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </button>
+          <div class="mini-facts">
+            <span>40 题</span>
+            <span>约 3 分钟</span>
+            <span>不用懂天赋</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-halo"></div>
+        <div class="poster">
+          <div class="poster-top">
+            <span>Hidden Talent</span>
+            <span>No. ??</span>
+          </div>
+          <div class="poster-mid">
+            <div class="poster-rings"></div>
+            <div class="poster-q">?</div>
+            <p>你比自己以为的<br>更有意思</p>
+          </div>
+          <div class="poster-bottom">
+            <span>凭直觉作答</span>
+            <span>对号入座</span>
+          </div>
+        </div>
+        <span class="float-chip chip-a">细节雷达</span>
+        <span class="float-chip chip-b">脑洞永动</span>
+        <span class="float-chip chip-c">气氛担当</span>
+        <span class="spark s1">✦</span>
+        <span class="spark s2">✦</span>
+        <span class="spark s3">✦</span>
+      </div>
+    </main>
+
+    <footer class="start-footer">
+      <span><i></i>不用注册 · 不上传 · 答案只留在当前页面</span>
+      <span>仅供娱乐，请轻松对号入座</span>
+    </footer>
+  </div>
+</section>
+
+<!-- 答题页 -->
+<section id="quizScreen" class="screen">
+  <div class="quiz-wrap">
+    <header class="quiz-header">
+      <div class="quiz-brand">
+        <span class="brand-mark">✦</span>
+        <span>隐藏天赋研究所</span>
+      </div>
+      <div class="quiz-counter"><strong id="currentNum">01</strong><span>/ <span id="totalNum">40</span></span></div>
+    </header>
+
+    <div class="progress-block">
+      <div class="progress-segments" id="progressSegments" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"></div>
+      <div class="progress-meta">
+        <span>已答 <strong id="answeredNum">0</strong> / <span id="answeredTotal">40</span></span>
+        <span id="progressPercent">0%</span>
+      </div>
+    </div>
+
+    <main class="question-stage">
+      <div class="question-card" id="questionCard">
+        <div class="q-topline">
+          <span class="q-label">SCENE <span id="qIndex">01</span></span>
+          <span class="q-doodle">✦</span>
+        </div>
+        <h2 class="question-text" id="questionText" tabindex="-1"></h2>
+        <div class="question-visual" id="questionVisual"></div>
+        <div class="options" id="options" role="group" aria-label="答案选项"></div>
+        <div class="q-status" id="qStatus" aria-live="polite"></div>
+        <div class="q-footer">
+          <button type="button" class="text-btn" id="prevBtn">← 上一题</button>
+          <button type="button" class="text-btn next-btn" id="nextBtn">下一题 →</button>
+        </div>
+        <div class="result-gate" id="resultGate">
+          <p>40 个生活瞬间已经拼好了。准备好看看你藏起来的那部分自己了吗？</p>
+          <button type="button" class="btn btn-primary" id="revealBtn">
+            <span>解锁我的隐藏天赋</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+      <p class="key-hint">按 A–F 也可以作答</p>
+    </main>
+  </div>
+</section>
+
+<!-- 加载过渡 -->
+<div class="loading" id="loadingScreen" aria-live="polite" aria-label="正在生成结果">
+  <div class="loading-inner">
+    <div class="loader-orbit" aria-hidden="true">
+      <span class="loader-dot" style="--a: 0deg; --dot: #e7674c;"></span>
+      <span class="loader-dot" style="--a: 60deg; --dot: #d99a4e;"></span>
+      <span class="loader-dot" style="--a: 120deg; --dot: #8fa98f;"></span>
+      <span class="loader-dot" style="--a: 180deg; --dot: #8da9c4;"></span>
+      <span class="loader-dot" style="--a: 240deg; --dot: #a79cc0;"></span>
+      <span class="loader-dot" style="--a: 300deg; --dot: #c47f9a;"></span>
+      <span class="loader-core">?</span>
+    </div>
+    <h2 id="loadingTitle">正在读取你的下意识</h2>
+    <p id="loadingText">把 40 个小选择，拼成一张属于你的天赋地图…</p>
+    <div class="loading-bar" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+
+<!-- 结果页 -->
+<section id="resultScreen" class="screen result-screen">
+  <div class="result-wrap">
+    <header class="result-nav">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span>隐藏天赋研究所</span>
+      </div>
+      <button type="button" class="retry-top" id="retryTop">再测一次 ↻</button>
+    </header>
+
+    <article class="talent-card" id="talentCard">
+      <div class="card-head">
+        <span>Talent file / <span id="resultNo">01</span></span>
+        <span>40 scenes · 01 match</span>
+      </div>
+
+      <div class="talent-hero">
+        <div class="hero-result-copy">
+          <div class="result-label">你的隐藏天赋</div>
+          <h1 class="result-name" id="resultName">人间显微镜</h1>
+          <p class="result-family" id="resultFamily">洞察 × 策略</p>
+          <p class="result-slogan" id="resultSlogan">别人看热闹，你看见的是整条线索链。</p>
+          <div class="persona-pill">同款气质 · <b id="resultPersona">福尔摩斯</b></div>
+        </div>
+        <div class="result-seal" aria-hidden="true">
+          <span id="resultSymbol">观</span>
+          <small>Hidden<br>Talent</small>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <section class="section-block">
+          <div class="section-label"><span>01</span>你的隐藏天赋</div>
+          <div class="talent-desc" id="talentDesc"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-label"><span>02</span>为什么是你</div>
+          <div class="prose" id="whyText"></div>
+          <p class="trace" id="traceText"></p>
+        </section>
+
+        <section class="section-block">
+          <div class="section-label"><span>03</span>隐藏特质 &amp; 小彩蛋</div>
+          <div class="trait-list" id="traitList"></div>
+          <div class="egg-box">
+            <span class="egg-icon" aria-hidden="true">✦</span>
+            <p id="eggText"></p>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-label"><span>04</span>再往深一层</div>
+          <div class="prose" id="deepText"></div>
+          <div class="manual-block">
+            <div class="mini-heading">天赋使用说明书</div>
+            <div class="mini-label">适合你的角色</div>
+            <div class="role-list" id="roleList"></div>
+            <div class="manual-list" id="manualList"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="radar-block" aria-label="六维能力图">
+        <div class="energy-head">
+          <span>你的六维能力图</span>
+          <small>由你的选择实时生成</small>
+        </div>
+        <div class="radar-wrap">
+          <svg id="radarChart" viewBox="0 0 380 360" role="img" aria-label="六维能力图"></svg>
+        </div>
+        <div class="radar-legend" id="radarLegend"></div>
+        <p class="energy-note">六边形越往外，代表这项能力越常被你调用。</p>
+      </section>
+
+      <section class="advice-block" aria-label="短板建议">
+        <div class="energy-head">
+          <span>你的短板补给站</span>
+          <small>补一补，天赋更全面</small>
+        </div>
+        <p class="advice-intro">短板不是缺点，只是你最少调用的能力。下面两个补丁，挑一个先试试。</p>
+        <div class="advice-list" id="adviceList"></div>
+        <p class="advice-foot">不用急着变全能，先把最短的那块木板垫高一点点。</p>
+      </section>
+
+      <footer class="card-foot">
+        <span>测一测｜你有哪些隐藏天赋</span>
+        <span>For fun only</span>
+      </footer>
+    </article>
+
+    <div class="result-actions">
+      <button type="button" class="btn btn-copy" id="copyBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <span>复制我的结果</span>
+      </button>
+      <button type="button" class="btn btn-share" id="shareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5"/></svg>
+        <span>分享给朋友</span>
+      </button>
+    </div>
+    <div class="retry-row">
+      <button type="button" class="retry-link" id="retryBtn">再测一次，看看会不会变</button>
+    </div>
+    <p class="screenshot-hint">截图这张卡，去群里问一句“你测出来是谁？”</p>
+    <p class="result-disclaimer">本测试为趣味人格测试，结果仅供娱乐，不构成任何专业评估。同款气质仅指性格氛围，不涉及对任何人物或历史人物的评价。</p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="copy-sheet" id="copySheet" aria-hidden="true">
+  <div class="copy-panel" role="dialog" aria-modal="true" aria-labelledby="copySheetTitle">
+    <div class="copy-head">
+      <div>
+        <div class="copy-kicker">Copy manually</div>
+        <h2 id="copySheetTitle">手动复制一下</h2>
+      </div>
+      <button type="button" class="copy-close" id="copyCloseBtn" aria-label="关闭">×</button>
+    </div>
+    <p>浏览器没有开放剪贴板权限。下面这段文字已经全选，按 Ctrl / ⌘ + C 复制即可。</p>
+    <textarea class="copy-area" id="copyArea" aria-label="可复制的结果文案" readonly></textarea>
+    <div class="copy-actions">
+      <button type="button" class="btn btn-copy" id="copySelectBtn">全选文字</button>
+      <button type="button" class="btn btn-share" id="copyDoneBtn">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = JSON.parse(document.getElementById("app-data").textContent);
+  var DIMENSIONS = DATA.dimensions;
+  var QUESTIONS = DATA.questions;
+  var RESULTS = DATA.results;
+  var TOTAL = QUESTIONS.length;
+  var DIM_MAP = {};
+  DIMENSIONS.forEach(function (d) { DIM_MAP[d.key] = d; });
+
+  // 五张看图题的插画，全部内联，不依赖外部图片
+  var VISUALS = {
+    vase: '<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一张可以看成花瓶或两张脸的图"><rect x="6" y="6" width="348" height="208" rx="24" fill="#f8f1e5"/><path d="M180 34c-14 0-21 11-21 23 0 10 8 15 8 25 0 17-14 23-14 43 0 25 12 41 27 49 15-8 27-24 27-49 0-20-14-26-14-43 0-10 8-15 8-25 0-12-7-23-21-23z" fill="#e8bb6d"/><ellipse cx="105" cy="108" rx="43" ry="70" fill="#303a34"/><path d="M144 82Q166 102 143 122Z" fill="#303a34"/><path d="M142 130Q160 138 143 150Z" fill="#303a34"/><circle cx="126" cy="84" r="3.2" fill="#f8f1e5"/><g transform="translate(360,0) scale(-1,1)"><ellipse cx="105" cy="108" rx="43" ry="70" fill="#303a34"/><path d="M144 82Q166 102 143 122Z" fill="#303a34"/><path d="M142 130Q160 138 143 150Z" fill="#303a34"/><circle cx="126" cy="84" r="3.2" fill="#f8f1e5"/></g><path d="M180 56v94" stroke="#f8f1e5" stroke-width="1.4" stroke-dasharray="3 7" opacity=".7"/></svg>',
+    inkblot: '<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一团对称的墨迹"><rect x="6" y="6" width="348" height="208" rx="24" fill="#f7f2e9"/><g fill="#2f3430"><path d="M180 24c-8 14-26 18-32 36-6 17 7 27 2 44-4 14-20 21-16 37 3 14 19 21 34 29 3 8 8 14 12 18 4-4 9-10 12-18 15-8 31-15 34-29 4-16-12-23-16-37-5-17 8-27 2-44-6-18-24-22-32-36z"/><path d="M150 62c-20-8-39 2-43 20-4 16 9 25 4 39-4 11-16 16-11 28 4 11 20 14 32 11 11-3 18-11 23-20" fill="none" stroke="#2f3430" stroke-width="11" stroke-linecap="round"/><path d="M210 62c20-8 39 2 43 20 4 16-9 25-4 39 4 11 16 16 11 28-4 11-20 14-32 11-11-3-18-11-23-20" fill="none" stroke="#2f3430" stroke-width="11" stroke-linecap="round"/></g><circle cx="154" cy="108" r="2.6" fill="#f7f2e9"/><circle cx="206" cy="108" r="2.6" fill="#f7f2e9"/></svg>',
+    doorcat: '<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一扇半开的门、暖光和一只猫"><rect x="6" y="6" width="348" height="208" rx="24" fill="#eef3f0"/><circle cx="300" cy="48" r="19" fill="#f2cf78"/><g fill="#f2cf78" opacity=".8"><circle cx="55" cy="42" r="2.5"/><circle cx="85" cy="25" r="1.8"/><circle cx="325" cy="88" r="2"/></g><rect x="78" y="25" width="150" height="176" rx="7" fill="#35433d"/><rect x="90" y="37" width="126" height="152" rx="4" fill="#f4d38b"/><path d="M90 37l70 15v137H90z" fill="#5d7469"/><path d="M160 52l56 12v125l-56 15z" fill="#3e4f46"/><path d="M216 64v125l22 8V56z" fill="#8fa194"/><circle cx="198" cy="124" r="3" fill="#f4d38b"/><ellipse cx="190" cy="176" rx="23" ry="13" fill="#2f3430"/><circle cx="176" cy="157" r="11" fill="#2f3430"/><path d="M168 149l-2-11 9 6zM183 147l8-9 1 11z" fill="#2f3430"/><path d="M212 176c13-4 19-13 17-23" fill="none" stroke="#2f3430" stroke-width="5" stroke-linecap="round"/><circle cx="172" cy="156" r="1.5" fill="#f4d38b"/><circle cx="180" cy="156" r="1.5" fill="#f4d38b"/><rect x="78" y="201" width="230" height="5" rx="2.5" fill="#c7d3cc"/></svg>',
+    group: '<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一群站在一起的人，和一个站在旁边的人"><rect x="6" y="6" width="348" height="208" rx="24" fill="#f4f0e7"/><ellipse cx="180" cy="192" rx="140" ry="11" fill="#e7ddce"/><g><rect x="68" y="112" width="38" height="58" rx="19" fill="#df8b79"/><circle cx="87" cy="93" r="16" fill="#df8b79"/><circle cx="82" cy="91" r="1.6" fill="#3a312c"/><circle cx="92" cy="91" r="1.6" fill="#3a312c"/><path d="M82 98q5 4 10 0" fill="none" stroke="#3a312c" stroke-width="1.4" stroke-linecap="round"/></g><g><rect x="112" y="112" width="38" height="58" rx="19" fill="#8fa98f"/><circle cx="131" cy="93" r="16" fill="#8fa98f"/><circle cx="126" cy="91" r="1.6" fill="#3a312c"/><circle cx="136" cy="91" r="1.6" fill="#3a312c"/><path d="M126 98q5 4 10 0" fill="none" stroke="#3a312c" stroke-width="1.4" stroke-linecap="round"/></g><g><rect x="156" y="112" width="38" height="58" rx="19" fill="#8da9c4"/><circle cx="175" cy="93" r="16" fill="#8da9c4"/><circle cx="170" cy="91" r="1.6" fill="#3a312c"/><circle cx="180" cy="91" r="1.6" fill="#3a312c"/><path d="M170 98q5 4 10 0" fill="none" stroke="#3a312c" stroke-width="1.4" stroke-linecap="round"/></g><g><rect x="200" y="112" width="38" height="58" rx="19" fill="#d99a4e"/><circle cx="219" cy="93" r="16" fill="#d99a4e"/><circle cx="214" cy="91" r="1.6" fill="#3a312c"/><circle cx="224" cy="91" r="1.6" fill="#3a312c"/><path d="M214 98q5 4 10 0" fill="none" stroke="#3a312c" stroke-width="1.4" stroke-linecap="round"/></g><g><rect x="278" y="116" width="38" height="54" rx="19" fill="#b07a92"/><circle cx="297" cy="98" r="16" fill="#b07a92"/><circle cx="291" cy="96" r="1.6" fill="#3a312c"/><circle cx="301" cy="96" r="1.6" fill="#3a312c"/><path d="M291 103q5 3 10 0" fill="none" stroke="#3a312c" stroke-width="1.4" stroke-linecap="round"/></g></svg>',
+    wallet: '<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="地上的钱包、几枚硬币和一个在旁边找东西的人"><rect x="6" y="6" width="348" height="208" rx="24" fill="#f6efe6"/><ellipse cx="170" cy="182" rx="88" ry="15" fill="#e4d2bd"/><rect x="105" y="123" width="128" height="57" rx="13" fill="#b56a4a"/><path d="M105 139h128v17H105z" fill="#9b5239"/><rect x="205" y="146" width="27" height="16" rx="5" fill="#e8bb6d"/><circle cx="232" cy="154" r="3" fill="#9b5239"/><circle cx="101" cy="183" r="7" fill="#e8bb6d"/><circle cx="118" cy="187" r="5" fill="#e8bb6d"/><circle cx="300" cy="74" r="17" fill="#5f8777"/><rect x="280" y="92" width="40" height="62" rx="20" fill="#5f8777"/><path d="M280 112l-20 18M320 112l20 14" stroke="#5f8777" stroke-width="8" stroke-linecap="round"/><text x="331" y="48" fill="#8b8376" font-family="Georgia,serif" font-size="27" font-weight="700">?</text><circle cx="294" cy="72" r="1.8" fill="#f6efe6"/><circle cx="306" cy="72" r="1.8" fill="#f6efe6"/><path d="M294 80q6 4 12 0" fill="none" stroke="#f6efe6" stroke-width="1.6" stroke-linecap="round"/><rect x="20" y="201" width="320" height="5" rx="2.5" fill="#d9cbb9"/></svg>'
+  };
+
+  var ADVICE = {
+    I: {
+      title: "细节雷达，偶尔开机",
+      text: "你不是看不见，只是懒得逐帧分析。下次多问一句“还有呢？”，你会少踩很多“我早该发现”的坑。",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+    },
+    C: {
+      title: "脑洞补丁，先离谱一点",
+      text: "你不是没创意，只是更信任现成答案。遇到问题先逼自己想一个“离谱但好像可行”的版本，灵感往往就躲在后面。",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3z"/></svg>'
+    },
+    L: {
+      title: "社交电量，省着用也要用",
+      text: "你不是冷漠，只是社交电量有限。把“在吗”换成一句具体的关心，关系会暖很多，也不会太耗电。",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 1 1 18-5z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>'
+    },
+    D: {
+      title: "行动补丁，先做五分钟",
+      text: "你想得很美，但手还没动。把目标缩到“先做五分钟”，你会发现自己其实能跑起来，只是缺个起跑线。",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4c3 0 6 3 6 6-2 5-7 8-12 9l-3-3c1-5 4-10 9-12z"/><circle cx="15" cy="9" r="1.5"/><path d="M5 19l-2 2"/></svg>'
+    },
+    S: {
+      title: "Plan B，随身带一个",
+      text: "你凭感觉也能走很远，但偶尔列个备用方案，能少一点“早知道”。不用复杂，写下一个替代选项就够。",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>'
+    },
+    N: {
+      title: "直觉补丁，先别急着讲道理",
+      text: "你不是没直觉，只是习惯先说服自己。第一反应先记下来，过十分钟再看，它可能比你想的更准。",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg>'
+    }
+  };
+
+  var state = {
+    current: 0,
+    answers: {},
+    locked: false,
+    advanceTimer: null,
+    loadingTimers: [],
+    last: null
+  };
+
+  var el = {
+    login: document.getElementById("loginScreen"),
+    loginBtn: document.getElementById("loginBtn"),
+    loginError: document.getElementById("loginError"),
+    passcode: document.getElementById("passcode"),
+    passcodeBoxes: Array.prototype.slice.call(document.querySelectorAll(".passcode-box")),
+    start: document.getElementById("startScreen"),
+    quiz: document.getElementById("quizScreen"),
+    result: document.getElementById("resultScreen"),
+    loading: document.getElementById("loadingScreen"),
+    startBtn: document.getElementById("startBtn"),
+    currentNum: document.getElementById("currentNum"),
+    totalNum: document.getElementById("totalNum"),
+    answeredNum: document.getElementById("answeredNum"),
+    answeredTotal: document.getElementById("answeredTotal"),
+    progressPercent: document.getElementById("progressPercent"),
+    progressSegments: document.getElementById("progressSegments"),
+    questionCard: document.getElementById("questionCard"),
+    qIndex: document.getElementById("qIndex"),
+    questionText: document.getElementById("questionText"),
+    questionVisual: document.getElementById("questionVisual"),
+    options: document.getElementById("options"),
+    qStatus: document.getElementById("qStatus"),
+    prevBtn: document.getElementById("prevBtn"),
+    nextBtn: document.getElementById("nextBtn"),
+    resultGate: document.getElementById("resultGate"),
+    revealBtn: document.getElementById("revealBtn"),
+    loadingTitle: document.getElementById("loadingTitle"),
+    loadingText: document.getElementById("loadingText"),
+    resultNo: document.getElementById("resultNo"),
+    resultName: document.getElementById("resultName"),
+    resultFamily: document.getElementById("resultFamily"),
+    resultSlogan: document.getElementById("resultSlogan"),
+    resultPersona: document.getElementById("resultPersona"),
+    resultSymbol: document.getElementById("resultSymbol"),
+    talentDesc: document.getElementById("talentDesc"),
+    whyText: document.getElementById("whyText"),
+    deepText: document.getElementById("deepText"),
+    roleList: document.getElementById("roleList"),
+    manualList: document.getElementById("manualList"),
+    traceText: document.getElementById("traceText"),
+    traitList: document.getElementById("traitList"),
+    eggText: document.getElementById("eggText"),
+    radarChart: document.getElementById("radarChart"),
+    radarLegend: document.getElementById("radarLegend"),
+    adviceList: document.getElementById("adviceList"),
+    copyBtn: document.getElementById("copyBtn"),
+    shareBtn: document.getElementById("shareBtn"),
+    retryBtn: document.getElementById("retryBtn"),
+    retryTop: document.getElementById("retryTop"),
+    toast: document.getElementById("toast"),
+    copySheet: document.getElementById("copySheet"),
+    copyArea: document.getElementById("copyArea"),
+    copyCloseBtn: document.getElementById("copyCloseBtn"),
+    copyDoneBtn: document.getElementById("copyDoneBtn"),
+    copySelectBtn: document.getElementById("copySelectBtn")
+  };
+
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ORIGINAL_TITLE = document.title;
+  var toastTimer = null;
+
+  function pad(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function scrollTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: prefersReduced ? "auto" : "smooth" });
+  }
+
+  function showScreen(name) {
+    el.login.classList.toggle("active", name === "login");
+    el.start.classList.toggle("active", name === "start");
+    el.quiz.classList.toggle("active", name === "quiz");
+    el.result.classList.toggle("active", name === "result");
+    document.body.classList.toggle("is-locked", name === "loading");
+  }
+
+  function loginCode() {
+    return el.passcodeBoxes.map(function (input) { return input.value; }).join("");
+  }
+
+  function setLoginError(message) {
+    el.loginError.textContent = message || "";
+  }
+
+  function clearLoginError() {
+    setLoginError("");
+    el.passcodeBoxes.forEach(function (input) {
+      input.classList.remove("invalid");
+      input.setAttribute("aria-invalid", "false");
+    });
+    el.passcode.classList.remove("success");
+  }
+
+  function markLoginInvalid() {
+    el.passcodeBoxes.forEach(function (input) {
+      input.classList.add("invalid");
+      input.setAttribute("aria-invalid", "true");
+    });
+    window.setTimeout(function () {
+      el.passcodeBoxes.forEach(function (input) { input.classList.remove("invalid"); });
+    }, 520);
+  }
+
+  function validateLogin() {
+    var code = loginCode();
+    var missing = 8 - code.length;
+    if (missing > 0) {
+      setLoginError("还差 " + missing + " 位，请输入完整的 8 位数字密码。");
+      markLoginInvalid();
+      var empty = el.passcodeBoxes.find(function (input) { return !input.value; });
+      if (empty) empty.focus();
+      return;
+    }
+
+    if (!/^\d{8}$/.test(code)) {
+      setLoginError("密码只能是 8 位数字。");
+      markLoginInvalid();
+      return;
+    }
+
+    clearLoginError();
+    el.loginBtn.disabled = true;
+    el.loginBtn.querySelector("span").textContent = "验证通过";
+    el.passcode.classList.add("success");
+    el.login.querySelector(".login-card").classList.add("is-success");
+    window.setTimeout(function () {
+      showScreen("start");
+      scrollTop();
+      try { el.startBtn.focus({ preventScroll: true }); } catch (e) { el.startBtn.focus(); }
+    }, 480);
+  }
+
+  function fillPasscode(text) {
+    var chars = String(text || "").replace(/[^0-9]/g, "").slice(0, 8).split("");
+    el.passcodeBoxes.forEach(function (input, index) {
+      input.value = chars[index] || "";
+      input.classList.toggle("filled", !!input.value);
+    });
+    var next = el.passcodeBoxes.find(function (input) { return !input.value; });
+    (next || el.passcodeBoxes[el.passcodeBoxes.length - 1]).focus();
+    clearLoginError();
+  }
+
+  function setupLogin() {
+    el.passcodeBoxes.forEach(function (input, index) {
+      input.addEventListener("input", function () {
+        var raw = input.value;
+        var value = raw.replace(/[^0-9]/g, "").slice(-1);
+        input.value = value;
+        input.classList.toggle("filled", !!value);
+        input.setAttribute("aria-invalid", "false");
+        if (raw && !value) {
+          input.classList.add("invalid");
+          input.setAttribute("aria-invalid", "true");
+          setLoginError("这里只能输入数字。");
+          window.setTimeout(function () { input.classList.remove("invalid"); }, 420);
+          return;
+        }
+        clearLoginError();
+        if (value && index < el.passcodeBoxes.length - 1) {
+          el.passcodeBoxes[index + 1].focus();
+        }
+      });
+
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Backspace" && !input.value && index > 0) {
+          e.preventDefault();
+          el.passcodeBoxes[index - 1].value = "";
+          el.passcodeBoxes[index - 1].classList.remove("filled");
+          el.passcodeBoxes[index - 1].focus();
+          clearLoginError();
+        } else if (e.key === "ArrowLeft" && index > 0) {
+          e.preventDefault();
+          el.passcodeBoxes[index - 1].focus();
+          el.passcodeBoxes[index - 1].select();
+        } else if (e.key === "ArrowRight" && index < el.passcodeBoxes.length - 1) {
+          e.preventDefault();
+          el.passcodeBoxes[index + 1].focus();
+          el.passcodeBoxes[index + 1].select();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          validateLogin();
+        }
+      });
+
+      input.addEventListener("paste", function (e) {
+        e.preventDefault();
+        var text = (e.clipboardData || window.clipboardData).getData("text");
+        fillPasscode(text);
+      });
+
+      input.addEventListener("focus", function () { input.select(); });
+    });
+
+    el.loginBtn.addEventListener("click", validateLogin);
+  }
+
+  function answeredCount() {
+    return Object.keys(state.answers).length;
+  }
+
+  function buildProgress() {
+    el.progressSegments.innerHTML = "";
+    for (var i = 0; i < TOTAL; i++) {
+      var seg = document.createElement("span");
+      seg.className = "progress-seg";
+      el.progressSegments.appendChild(seg);
+    }
+    el.totalNum.textContent = String(TOTAL);
+    el.answeredTotal.textContent = String(TOTAL);
+    el.progressSegments.setAttribute("aria-valuemax", String(TOTAL));
+  }
+
+  function updateProgress() {
+    var done = answeredCount();
+    var pct = Math.round((done / TOTAL) * 100);
+    var segs = el.progressSegments.children;
+    for (var i = 0; i < segs.length; i++) {
+      var filled = Object.prototype.hasOwnProperty.call(state.answers, i);
+      segs[i].classList.toggle("filled", filled);
+      segs[i].classList.toggle("current", i === state.current && !filled);
+    }
+    el.currentNum.textContent = pad(state.current + 1);
+    el.answeredNum.textContent = String(done);
+    el.progressPercent.textContent = pct + "%";
+    el.progressSegments.setAttribute("aria-valuenow", String(done));
+  }
+
+  function setStatus(text, recorded) {
+    el.qStatus.textContent = text;
+    el.qStatus.classList.toggle("recorded", !!recorded);
+  }
+
+  function optionMarkup(letter) {
+    return '<span class="option-key">' + letter + '</span>' +
+      '<span class="option-text"></span>' +
+      '<span class="option-check" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' +
+      '</span>';
+  }
+
+  function renderQuestion(focus) {
+    clearTimeout(state.advanceTimer);
+    state.locked = false;
+    var q = QUESTIONS[state.current];
+    var answered = Object.prototype.hasOwnProperty.call(state.answers, state.current);
+
+    el.qIndex.textContent = pad(state.current + 1);
+    el.questionText.textContent = q.text;
+    if (q.visual && VISUALS[q.visual]) {
+      el.questionVisual.innerHTML = VISUALS[q.visual];
+      if (q.caption) {
+        var caption = document.createElement("p");
+        caption.className = "visual-caption";
+        caption.textContent = q.caption;
+        el.questionVisual.appendChild(caption);
+      }
+      el.questionVisual.classList.add("show");
+    } else {
+      el.questionVisual.innerHTML = "";
+      el.questionVisual.classList.remove("show");
+    }
+    el.options.innerHTML = "";
+
+    q.options.forEach(function (opt, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option";
+      btn.setAttribute("aria-pressed", String(answered && state.answers[state.current] === idx));
+      btn.innerHTML = optionMarkup(String.fromCharCode(65 + idx));
+      btn.querySelector(".option-text").textContent = opt.text;
+      if (answered && state.answers[state.current] === idx) {
+        btn.classList.add("selected");
+      }
+      btn.addEventListener("click", function () { chooseOption(idx); });
+      el.options.appendChild(btn);
+    });
+
+    el.prevBtn.disabled = state.current === 0;
+    el.nextBtn.hidden = state.current === TOTAL - 1;
+    el.nextBtn.disabled = !answered;
+    el.resultGate.classList.toggle("show", state.current === TOTAL - 1 && answeredCount() === TOTAL);
+
+    if (answered) {
+      setStatus(state.current === TOTAL - 1 && answeredCount() === TOTAL
+        ? "40 / 40，可以解锁结果了。"
+        : "已作答，可以修改，也可以继续下一题。", true);
+    } else {
+      setStatus("凭第一反应选就好，没有标准答案。", false);
+    }
+
+    updateProgress();
+    el.questionCard.classList.remove("swap-in");
+    void el.questionCard.offsetWidth;
+    el.questionCard.classList.add("swap-in");
+    scrollTop();
+
+    if (focus) {
+      try { el.questionText.focus({ preventScroll: true }); } catch (e) { el.questionText.focus(); }
+    }
+  }
+
+  function chooseOption(idx) {
+    if (state.locked) return;
+    var q = QUESTIONS[state.current];
+    if (!q || !q.options[idx]) return;
+
+    state.answers[state.current] = idx;
+    var options = el.options.children;
+    for (var i = 0; i < options.length; i++) {
+      var selected = i === idx;
+      options[i].classList.toggle("selected", selected);
+      options[i].setAttribute("aria-pressed", String(selected));
+    }
+    updateProgress();
+
+    var isLast = state.current === TOTAL - 1;
+    var allDone = answeredCount() === TOTAL;
+    el.nextBtn.disabled = false;
+    el.resultGate.classList.toggle("show", isLast && allDone);
+
+    if (isLast) {
+      setStatus(allDone ? "40 / 40，答案已经拼好了。" : "还差一点点，继续。", allDone);
+      state.locked = false;
+      return;
+    }
+
+    setStatus("已记录 ✓ 正在进入下一题…", true);
+    state.locked = true;
+    state.advanceTimer = setTimeout(function () {
+      if (state.current < TOTAL - 1) {
+        state.current += 1;
+        renderQuestion();
+      }
+    }, 520);
+  }
+
+  function goPrev() {
+    if (state.current === 0) return;
+    clearTimeout(state.advanceTimer);
+    state.locked = false;
+    state.current -= 1;
+    renderQuestion();
+  }
+
+  function goNext() {
+    if (state.current >= TOTAL - 1) return;
+    if (!Object.prototype.hasOwnProperty.call(state.answers, state.current)) return;
+    clearTimeout(state.advanceTimer);
+    state.locked = false;
+    state.current += 1;
+    renderQuestion();
+  }
+
+  function startTest() {
+    resetState();
+    showScreen("quiz");
+    renderQuestion(true);
+  }
+
+  function resetState() {
+    clearTimeout(state.advanceTimer);
+    state.loadingTimers.forEach(clearTimeout);
+    state.loadingTimers = [];
+    state.current = 0;
+    state.answers = {};
+    state.locked = false;
+    state.last = null;
+    el.loading.classList.remove("show");
+    document.body.classList.remove("is-locked");
+    closeCopySheet();
+    document.title = ORIGINAL_TITLE;
+    updateProgress();
+  }
+
+  function restart() {
+    resetState();
+    showScreen("start");
+    scrollTop();
+  }
+
+  function calculateResult() {
+    var primaryCount = {};
+    var secondaryCount = {};
+    var primaryAvail = {};
+    var secondaryAvail = {};
+    DIMENSIONS.forEach(function (d) {
+      primaryCount[d.key] = 0;
+      secondaryCount[d.key] = 0;
+      primaryAvail[d.key] = 0;
+      secondaryAvail[d.key] = 0;
+    });
+
+    QUESTIONS.forEach(function (q) {
+      q.options.forEach(function (opt) {
+        primaryAvail[opt.p] += 1;
+        secondaryAvail[opt.s] += 1;
+      });
+    });
+
+    QUESTIONS.forEach(function (q, i) {
+      var opt = q.options[state.answers[i]];
+      primaryCount[opt.p] += 1;
+      secondaryCount[opt.s] += 1;
+    });
+
+    var raw = {};
+    DIMENSIONS.forEach(function (d) {
+      var p = primaryCount[d.key] / Math.max(1, primaryAvail[d.key]);
+      var s = secondaryCount[d.key] / Math.max(1, secondaryAvail[d.key]);
+      raw[d.key] = p + s * 0.32;
+    });
+
+    var sorted = DIMENSIONS.map(function (d) { return d.key; }).sort(function (a, b) {
+      return raw[b] - raw[a];
+    });
+    var top = sorted[0];
+    var second = sorted[1];
+    var maxRaw = Math.max.apply(null, DIMENSIONS.map(function (d) { return raw[d.key]; }));
+
+    var best = null;
+    RESULTS.forEach(function (res) {
+      var dot = 0;
+      var userNorm = 0;
+      var resNorm = 0;
+      DIMENSIONS.forEach(function (d) {
+        var u = raw[d.key] / maxRaw;
+        var r = res.weights[d.key] || 0;
+        dot += u * r;
+        userNorm += u * u;
+        resNorm += r * r;
+      });
+      var score = dot / (Math.sqrt(userNorm) * Math.sqrt(resNorm));
+      if (res.primary === top) score += 0.055;
+      else if (res.secondary === top) score += 0.012;
+      if (res.secondary === second) score += 0.018;
+      if (res.primary === second) score += 0.006;
+      if (!best || score > best.score) {
+        best = { result: res, score: score };
+      }
+    });
+
+    var energy = DIMENSIONS.map(function (d) {
+      return {
+        key: d.key,
+        name: d.name,
+        color: d.color,
+        raw: raw[d.key],
+        value: Math.max(0, Math.min(100, Math.round((raw[d.key] / maxRaw) * 100)))
+      };
+    }).sort(function (a, b) { return b.raw - a.raw; });
+
+    return {
+      result: best.result,
+      top: top,
+      second: second,
+      // 展示用户实际的前两维组合，保证和能力图、文案一致
+      family: DIM_MAP[top].name + " × " + DIM_MAP[second].name,
+      raw: raw,
+      energy: energy,
+      primaryCount: primaryCount,
+      secondaryCount: secondaryCount
+    };
+  }
+
+  function renderSlogan(text) {
+    el.resultSlogan.textContent = "";
+    var comma = text.indexOf("，");
+    if (comma === -1) {
+      el.resultSlogan.textContent = text;
+      return;
+    }
+    el.resultSlogan.appendChild(document.createTextNode(text.slice(0, comma + 1)));
+    var br = document.createElement("br");
+    br.className = "slogan-break";
+    el.resultSlogan.appendChild(br);
+    el.resultSlogan.appendChild(document.createTextNode(text.slice(comma + 1)));
+  }
+
+  function renderParagraphs(container, content) {
+    container.innerHTML = "";
+    var list = Array.isArray(content) ? content : [content];
+    list.forEach(function (text) {
+      var p = document.createElement("p");
+      p.textContent = text;
+      container.appendChild(p);
+    });
+  }
+
+  function renderRoles(roles) {
+    el.roleList.innerHTML = "";
+    (roles || []).forEach(function (role) {
+      var chip = document.createElement("span");
+      chip.className = "role-chip";
+      chip.textContent = role;
+      el.roleList.appendChild(chip);
+    });
+  }
+
+  function renderManual(items) {
+    el.manualList.innerHTML = "";
+    (items || []).forEach(function (item) {
+      var wrap = document.createElement("div");
+      wrap.className = "manual-item";
+      var label = document.createElement("div");
+      label.className = "manual-label";
+      label.textContent = item.label;
+      var text = document.createElement("p");
+      text.textContent = item.text;
+      wrap.appendChild(label);
+      wrap.appendChild(text);
+      el.manualList.appendChild(wrap);
+    });
+  }
+
+  function radarPoint(cx, cy, radius, index, total) {
+    var angle = -Math.PI / 2 + (Math.PI * 2 / total) * index;
+    return {
+      x: cx + Math.cos(angle) * radius,
+      y: cy + Math.sin(angle) * radius,
+      angle: angle
+    };
+  }
+
+  function renderRadar(energy) {
+    var map = {};
+    energy.forEach(function (item) { map[item.key] = item.value; });
+    var total = DIMENSIONS.length;
+    var cx = 190;
+    var cy = 170;
+    var R = 108;
+    var labelR = 136;
+
+    var grid = [0.34, 0.67, 1].map(function (scale) {
+      var points = DIMENSIONS.map(function (d, i) {
+        var p = radarPoint(cx, cy, R * scale, i, total);
+        return p.x.toFixed(1) + "," + p.y.toFixed(1);
+      }).join(" ");
+      return '<polygon class="radar-grid" points="' + points + '"/>';
+    }).join("");
+
+    var axes = DIMENSIONS.map(function (d, i) {
+      var p = radarPoint(cx, cy, R, i, total);
+      return '<line class="radar-axis" x1="' + cx + '" y1="' + cy + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '"/>';
+    }).join("");
+
+    var points = DIMENSIONS.map(function (d, i) {
+      var value = Math.max(0, Math.min(100, Number(map[d.key]) || 0));
+      var p = radarPoint(cx, cy, R * value / 100, i, total);
+      return p.x.toFixed(1) + "," + p.y.toFixed(1);
+    }).join(" ");
+
+    var dots = DIMENSIONS.map(function (d, i) {
+      var value = Math.max(0, Math.min(100, Number(map[d.key]) || 0));
+      var p = radarPoint(cx, cy, R * value / 100, i, total);
+      return '<circle class="radar-dot" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.2"/>';
+    }).join("");
+
+    var labels = DIMENSIONS.map(function (d, i) {
+      var p = radarPoint(cx, cy, labelR, i, total);
+      var anchor = "middle";
+      if (Math.cos(p.angle) > 0.25) anchor = "start";
+      if (Math.cos(p.angle) < -0.25) anchor = "end";
+      return '<text class="radar-label" x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '" text-anchor="' + anchor + '" dominant-baseline="middle">' + d.name + '</text>';
+    }).join("");
+
+    el.radarChart.innerHTML = grid + axes +
+      '<polygon class="radar-polygon" points="' + points + '"/>' +
+      dots + labels;
+    var aria = DIMENSIONS.map(function (d) { return d.name + " " + (map[d.key] || 0); }).join("，");
+    el.radarChart.setAttribute("aria-label", "六维能力图：" + aria);
+
+    el.radarLegend.innerHTML = "";
+    DIMENSIONS.forEach(function (d) {
+      var row = document.createElement("div");
+      row.className = "legend-item";
+      row.innerHTML = '<span class="legend-dot" style="--dot:' + d.color + '"></span><span class="legend-name"></span><span class="legend-val"></span>';
+      row.querySelector(".legend-name").textContent = d.name;
+      row.querySelector(".legend-val").textContent = String(map[d.key] || 0);
+      el.radarLegend.appendChild(row);
+    });
+  }
+
+  function renderAdvice(energy) {
+    var lowest = energy.slice().sort(function (a, b) { return a.raw - b.raw; }).slice(0, 2);
+    el.adviceList.innerHTML = "";
+    lowest.forEach(function (item, i) {
+      var advice = ADVICE[item.key];
+      if (!advice) return;
+      var card = document.createElement("div");
+      card.className = "advice-card";
+      card.style.setProperty("--advice-color", item.color);
+      card.innerHTML =
+        '<div class="advice-icon">' + advice.icon + '</div>' +
+        '<div class="advice-copy">' +
+        '<div class="advice-kicker">短板 0' + (i + 1) + ' · ' + item.name + '</div>' +
+        '<h3></h3><p></p></div>';
+      card.querySelector("h3").textContent = advice.title;
+      card.querySelector(".advice-copy p").textContent = advice.text;
+      el.adviceList.appendChild(card);
+    });
+  }
+
+  function renderResult(calc) {
+    var res = calc.result;
+    var palette = res.palette;
+    var resultIndex = RESULTS.indexOf(res) + 1;
+
+    el.result.style.setProperty("--res-bg", palette.bg);
+    el.result.style.setProperty("--res-soft", palette.soft);
+    el.result.style.setProperty("--res-ink", palette.ink);
+    el.result.style.setProperty("--res-accent", palette.accent);
+    el.result.style.setProperty("--res-glow", palette.glow);
+
+    el.resultNo.textContent = pad(resultIndex);
+    el.resultName.textContent = res.name;
+    el.resultName.classList.toggle("is-long", res.name.length > 5);
+    el.resultFamily.textContent = calc.family;
+    renderSlogan(res.tagline);
+    el.resultPersona.textContent = res.persona;
+    el.resultSymbol.textContent = res.symbol;
+    renderParagraphs(el.talentDesc, res.talent);
+    renderParagraphs(el.whyText, res.why);
+    renderParagraphs(el.deepText, res.deep);
+    renderRoles(res.roles);
+    renderManual(res.manual);
+    el.eggText.textContent = res.egg;
+
+    var topName = DIM_MAP[calc.top].name;
+    var secondName = DIM_MAP[calc.second].name;
+    el.traceText.textContent = "在这 40 个生活瞬间里，你最常依靠的是「" + topName + "」，其次是「" + secondName + "」。这不是偶然，是你下意识的默认路线。";
+
+    el.traitList.innerHTML = "";
+    res.traits.forEach(function (t) {
+      var chip = document.createElement("span");
+      chip.className = "trait-chip";
+      chip.textContent = t;
+      el.traitList.appendChild(chip);
+    });
+
+    renderRadar(calc.energy);
+    renderAdvice(calc.energy);
+
+    document.title = res.name + "｜我的隐藏天赋";
+    state.last = calc;
+    showScreen("result");
+    scrollTop();
+  }
+
+  function showLoading(calc) {
+    showScreen("loading");
+    el.loading.classList.add("show");
+    document.body.classList.add("is-locked");
+    el.loadingTitle.textContent = "正在读取你的下意识";
+    el.loadingText.textContent = "把 40 个小选择，拼成一张属于你的天赋地图…";
+
+    var t1 = setTimeout(function () {
+      el.loadingTitle.textContent = "正在对照你的隐藏配置";
+      el.loadingText.textContent = "看看哪一种天赋，和你最常用的出场方式最像…";
+    }, 350);
+    var t2 = setTimeout(function () {
+      el.loadingTitle.textContent = "找到了";
+      el.loadingText.textContent = "天赋和你的选择对上了，正在生成你的六维能力图…";
+    }, 700);
+    var t3 = setTimeout(function () {
+      el.loading.classList.remove("show");
+      document.body.classList.remove("is-locked");
+      renderResult(calc);
+    }, 1050);
+    state.loadingTimers = [t1, t2, t3];
+  }
+
+  function reveal() {
+    if (answeredCount() !== TOTAL) {
+      for (var i = 0; i < TOTAL; i++) {
+        if (!Object.prototype.hasOwnProperty.call(state.answers, i)) {
+          state.current = i;
+          renderQuestion();
+          showToast("还有题目没答完，先补上这一题");
+          return;
+        }
+      }
+    }
+    var calc = calculateResult();
+    showLoading(calc);
+  }
+
+  function buildShareText() {
+    if (!state.last) return "";
+    var res = state.last.result;
+    var lines = [
+      "我测出来是「" + res.name + "」，隐藏天赋是" + state.last.family + "。",
+      "“" + res.tagline + "”",
+      "隐藏特质：" + res.traits.join(" / "),
+      "同款气质：" + res.persona,
+      "你也来测测，看看你藏着什么天赋？"
+    ];
+    if (/^https?:/i.test(window.location.protocol)) {
+      lines.push(window.location.href);
+    }
+    return lines.join("\n");
+  }
+
+  function showToast(message) {
+    clearTimeout(toastTimer);
+    el.toast.textContent = message;
+    el.toast.classList.add("show");
+    toastTimer = setTimeout(function () {
+      el.toast.classList.remove("show");
+    }, 2200);
+  }
+
+  function openCopySheet(text) {
+    el.copyArea.value = text;
+    el.copySheet.classList.add("show");
+    el.copySheet.setAttribute("aria-hidden", "false");
+    document.body.classList.add("is-locked");
+    setTimeout(function () {
+      el.copyArea.focus();
+      el.copyArea.select();
+      el.copyArea.setSelectionRange(0, el.copyArea.value.length);
+    }, 60);
+  }
+
+  function closeCopySheet() {
+    el.copySheet.classList.remove("show");
+    el.copySheet.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("is-locked");
+  }
+
+  function selectCopyText() {
+    el.copyArea.focus();
+    el.copyArea.select();
+    el.copyArea.setSelectionRange(0, el.copyArea.value.length);
+  }
+
+  function legacyCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    area.style.left = "-1000px";
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        // 部分本地打开场景不支持 clipboard，继续走兜底
+      }
+    }
+    return legacyCopy(text);
+  }
+
+  async function copyResult() {
+    var text = buildShareText();
+    if (!text) return;
+    var ok = await copyText(text);
+    if (ok) showToast("已复制，去粘贴给朋友吧");
+    else openCopySheet(text);
+  }
+
+  async function shareResult() {
+    var text = buildShareText();
+    if (!text) return;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "我的隐藏天赋是「" + state.last.result.name + "」",
+          text: text
+        });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    var ok = await copyText(text);
+    if (ok) showToast("分享文案已复制，去发给朋友吧");
+    else openCopySheet(text);
+  }
+
+  function onKeydown(e) {
+    if (!el.quiz.classList.contains("active") || el.loading.classList.contains("show")) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goPrev();
+      return;
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goNext();
+      return;
+    }
+    var key = String(e.key).toLowerCase();
+    var map = { "a": 0, "b": 1, "c": 2, "d": 3, "e": 4, "f": 5, "1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5 };
+    if (Object.prototype.hasOwnProperty.call(map, key)) {
+      e.preventDefault();
+      chooseOption(map[key]);
+    }
+  }
+
+  el.startBtn.addEventListener("click", startTest);
+  el.prevBtn.addEventListener("click", goPrev);
+  el.nextBtn.addEventListener("click", goNext);
+  el.revealBtn.addEventListener("click", reveal);
+  el.copyBtn.addEventListener("click", copyResult);
+  el.shareBtn.addEventListener("click", shareResult);
+  el.retryBtn.addEventListener("click", restart);
+  el.retryTop.addEventListener("click", restart);
+  el.copyCloseBtn.addEventListener("click", closeCopySheet);
+  el.copyDoneBtn.addEventListener("click", closeCopySheet);
+  el.copySelectBtn.addEventListener("click", selectCopyText);
+  el.copySheet.addEventListener("click", function (e) {
+    if (e.target === el.copySheet) closeCopySheet();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && el.copySheet.classList.contains("show")) {
+      e.preventDefault();
+      closeCopySheet();
+    }
+  });
+  document.addEventListener("keydown", onKeydown);
+
+  setupLogin();
+  buildProgress();
+  resetState();
+  updateProgress();
+  showScreen("login");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "hidden-talent-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "40 题隐藏天赋心理测试，纯静态单页网页",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
